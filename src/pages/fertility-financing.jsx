@@ -38,7 +38,7 @@ export default function FertilityFinancing() {
     <div className="min-h-screen bg-white">
       <Helmet>
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/fertility-financing" />
+        <meta property="og:url" content="https://cadunow.com/fertility-financing" />
         <meta property="og:title" content="Fertility Financing & IVF Loans — Compare Payment Plans | Cadu" />
         <meta property="og:description" content="Compare fertility financing options and IVF loans. Find personal loans up to $50,000 for IVF, IUI, egg freezing, and other fertility treatments." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -51,8 +51,8 @@ export default function FertilityFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Fertility & IVF Financing", "item": "https://cadu.health/fertility-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Fertility & IVF Financing", "item": "https://cadunow.com/fertility-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
@@ -68,7 +68,7 @@ export default function FertilityFinancing() {
           "@context": "https://schema.org",
           "@type": "FinancialService",
           "name": "Cadu — Fertility & IVF Financing",
-          "url": "https://cadu.health/fertility-financing",
+          "url": "https://cadunow.com/fertility-financing",
           "description": "Compare IVF and fertility treatment financing. Find low-rate loans and payment plans for IVF, egg freezing, surrogacy, and more.",
           "serviceType": "Fertility Financing",
           "areaServed": "US"
