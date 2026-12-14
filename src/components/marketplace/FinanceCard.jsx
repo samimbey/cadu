@@ -6,8 +6,9 @@ import { ExternalLink, Star, Check, Info, Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { base44 } from "@/api/base44Client";
+import { track } from "@/lib/track";
 
-export default function FinanceCard({ option, index, isSelected, onSelect, onCompare, isComparing, hideMatchScore }) {
+export default function FinanceCard({ option, index, isSelected, onSelect, onCompare, isComparing, hideMatchScore, funnelContext = {} }) {
   const getMatchLabel = (score) => {
     if (score >= 90) return { label: "Highly Compatible", color: "bg-emerald-100 text-emerald-700 border-emerald-200" };
     if (score >= 75) return { label: "Strong Approval Odds", color: "bg-blue-100 text-blue-700 border-blue-200" };
@@ -129,7 +130,14 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
             <Button 
               size="sm" 
               onClick={() => {
-                base44.analytics.track({ eventName: "apply_now_clicked", properties: { lender: option.name, lender_id: option.id } });
+                track("apply_now_clicked", {
+                  lender: option.name,
+                  lender_id: option.id,
+                  source: "card",
+                  position: index + 1,
+                  match_score: option.matchScore ?? null,
+                  ...funnelContext,
+                });
                 base44.entities.Click.create({ lender_name: option.name, lender_id: option.id, apply_url: option.applyUrl });
                 window.open(option.applyUrl, '_blank');
               }}
