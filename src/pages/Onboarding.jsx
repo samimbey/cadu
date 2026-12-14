@@ -21,14 +21,21 @@ const trustPoints = [
   { icon: Star, text: "Top lenders compared for you" },
 ];
 
+// Procedures a landing page can pass in the link (?procedure=dental), matching ProcedureStep's options.
+const KNOWN_PROCEDURES = ["dental", "cosmetic", "vision", "fertility", "bariatric", "cardiology", "hearing", "general_medical", "other"];
+
 export default function Onboarding() {
   const navigate = useNavigate();
+  const [prefilledProcedure] = useState(() => {
+    const p = new URLSearchParams(window.location.search).get("procedure");
+    return KNOWN_PROCEDURES.includes(p) ? p : "";
+  });
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     desired_amount: 5000,
     credit_score_range: "",
-    procedure_type: "",
+    procedure_type: prefilledProcedure,
     employment_status: "",
     annual_income: null,
     email: "",
@@ -43,7 +50,7 @@ export default function Onboarding() {
   // Funnel step: visitor reached the onboarding form.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    track("onboarding_started", { procedure_hint: params.get("procedure") || null });
+    track("onboarding_started", { procedure_hint: params.get("procedure") || null, procedure_prefilled: Boolean(prefilledProcedure) });
   }, []);
 
   const goToStep = (from, to) => {
@@ -83,7 +90,17 @@ export default function Onboarding() {
       case 1:
         return <AmountStep data={formData} onChange={updateFormData} onNext={() => goToStep(1, 2)} />;
       case 2:
-        return <CreditStep data={formData} onChange={updateFormData} onNext={() => goToStep(2, 3)} onBack={() => setCurrentStep(1)} />;
+        return <CreditStep data={formData} onChange={updateFormData} onNext={() => {
+          // Came from a procedure page: we already know the procedure, so skip that question.
+          // They can still change it with Back on the last step.
+          if (prefilledProcedure && formData.procedure_type) {
+            track("onboarding_step_completed", { step: 2, step_name: STEP_NAMES[2] });
+            track("onboarding_step_skipped", { step: 3, step_name: STEP_NAMES[3] });
+            setCurrentStep(4);
+          } else {
+            goToStep(2, 3);
+          }
+        }} onBack={() => setCurrentStep(1)} />;
       case 3:
         return <ProcedureStep data={formData} onChange={updateFormData} onNext={() => goToStep(3, 4)} onBack={() => setCurrentStep(2)} />;
       case 4:
