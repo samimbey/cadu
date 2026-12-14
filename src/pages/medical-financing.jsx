@@ -64,7 +64,7 @@ export default function MedicalFinancing() {
         <title>Medical Financing Options | Compare Payment Plans for Healthcare | Cadu</title>
         <meta name="description" content="Compare medical financing options, payment plans, and lenders. Explore ways to pay for healthcare costs without paying the full amount upfront." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/medical-financing" />
+        <meta property="og:url" content="https://cadunow.com/medical-financing" />
         <meta property="og:title" content="Medical Financing Options | Compare Payment Plans for Healthcare | Cadu" />
         <meta property="og:description" content="Compare medical financing options, payment plans, and lenders. Explore ways to pay for healthcare costs without paying the full amount upfront." />
         <meta property="og:site_name" content="Cadu" />
@@ -72,8 +72,8 @@ export default function MedicalFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Medical Financing", "item": "https://cadu.health/medical-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Medical Financing", "item": "https://cadunow.com/medical-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
