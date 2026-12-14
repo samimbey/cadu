@@ -38,7 +38,7 @@ export default function VisionFinancing() {
     <div className="min-h-screen bg-white">
       <Helmet>
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/vision-financing" />
+        <meta property="og:url" content="https://cadunow.com/vision-financing" />
         <meta property="og:title" content="Vision & LASIK Financing — Compare Eye Care Payment Plans | Cadu" />
         <meta property="og:description" content="Compare LASIK financing and vision care payment plans. Find 0% APR options for laser eye surgery, cataract surgery, glasses, and contacts." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -51,8 +51,8 @@ export default function VisionFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Vision & LASIK Financing", "item": "https://cadu.health/vision-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Vision & LASIK Financing", "item": "https://cadunow.com/vision-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
@@ -68,7 +68,7 @@ export default function VisionFinancing() {
           "@context": "https://schema.org",
           "@type": "FinancialService",
           "name": "Cadu — Vision & LASIK Financing",
-          "url": "https://cadu.health/vision-financing",
+          "url": "https://cadunow.com/vision-financing",
           "description": "Compare vision care financing options. Find 0% APR plans and low-rate loans for LASIK, glasses, contacts, and eye surgery.",
           "serviceType": "Vision Care Financing",
           "areaServed": "US"
