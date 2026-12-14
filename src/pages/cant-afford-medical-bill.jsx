@@ -36,7 +36,7 @@ export default function CantAffordMedicalBill() {
         <title>Can't Afford a Medical Bill? Options to Help You Pay | Cadu</title>
         <meta name="description" content="Can't afford your medical bill? Explore options including payment plans, financial assistance, and medical financing to manage healthcare costs you can't pay upfront." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/cant-afford-medical-bill" />
+        <meta property="og:url" content="https://cadunow.com/cant-afford-medical-bill" />
         <meta property="og:title" content="Can't Afford a Medical Bill? Options to Help You Pay | Cadu" />
         <meta property="og:description" content="Can't afford your medical bill? Explore options including payment plans, financial assistance, and medical financing to manage healthcare costs you can't pay upfront." />
         <meta property="og:site_name" content="Cadu" />
