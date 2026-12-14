@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Upload, Camera, Loader2, AlertTriangle, FileImage, X, Receipt, BookOpen, ShieldCheck, Search, ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
+import { track } from "@/lib/track";
 
 export default function ExplainMyBill() {
   const [image, setImage] = useState(null); // { file, previewUrl }
@@ -14,6 +15,7 @@ export default function ExplainMyBill() {
 
   const handleFile = (file) => {
     if (!file) return;
+    track("bill_uploaded");
     setExplanation(null);
     setImage({ file, previewUrl: URL.createObjectURL(file) });
   };
@@ -54,6 +56,10 @@ Be concise and use simple language a non-expert can understand.`,
 
     setExplanation(result);
     setLoading(false);
+    track("bill_explained", {
+      charges_count: result?.charges?.length ?? 0,
+      flagged_count: result?.flagged?.length ?? 0,
+    });
   };
 
   return (
