@@ -45,7 +45,7 @@ export default function GeneralSurgeryFinancing() {
         <meta name="description" content="Compare financing options for general surgery. Find low-rate medical loans and payment plans for hernia repair, joint replacement, spine surgery, and more." />
         <meta name="keywords" content="general surgery financing, surgery payment plans, medical loans for surgery, hernia repair financing, joint replacement financing" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/general-surgery-financing" />
+        <meta property="og:url" content="https://cadunow.com/general-surgery-financing" />
         <meta property="og:title" content="General Surgery Financing — Compare Payment Plans | Cadu" />
         <meta property="og:description" content="Compare financing options for general surgery. Find low-rate medical loans and payment plans for hernia repair, joint replacement, spine surgery, and more." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -58,8 +58,8 @@ export default function GeneralSurgeryFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "General Surgery Financing", "item": "https://cadu.health/general-surgery-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "General Surgery Financing", "item": "https://cadunow.com/general-surgery-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
@@ -75,7 +75,7 @@ export default function GeneralSurgeryFinancing() {
           "@context": "https://schema.org",
           "@type": "FinancialService",
           "name": "Cadu — General Surgery Financing",
-          "url": "https://cadu.health/general-surgery-financing",
+          "url": "https://cadunow.com/general-surgery-financing",
           "description": "Compare financing options for general surgery. Find low-rate medical loans and payment plans for hernia repair, joint replacement, spine surgery, and more.",
           "serviceType": "General Surgery Financing",
           "areaServed": "US"
