@@ -40,7 +40,7 @@ export default function PlasticSurgeryFinancing() {
         <title>Plastic Surgery Financing — Compare Payment Plans | Cadu</title>
         <meta name="description" content="Compare plastic surgery financing from top lenders. Find 0% APR plans and low-rate loans for reconstructive and cosmetic plastic surgery procedures." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/plastic-surgery-financing" />
+        <meta property="og:url" content="https://cadunow.com/plastic-surgery-financing" />
         <meta property="og:title" content="Plastic Surgery Financing — Compare Payment Plans | Cadu" />
         <meta property="og:description" content="Compare plastic surgery financing from top lenders. Find 0% APR plans and low-rate loans for reconstructive and cosmetic plastic surgery procedures." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -53,8 +53,8 @@ export default function PlasticSurgeryFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Plastic Surgery Financing", "item": "https://cadu.health/plastic-surgery-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Plastic Surgery Financing", "item": "https://cadunow.com/plastic-surgery-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
@@ -70,7 +70,7 @@ export default function PlasticSurgeryFinancing() {
           "@context": "https://schema.org",
           "@type": "FinancialService",
           "name": "Cadu — Plastic Surgery Financing",
-          "url": "https://cadu.health/plastic-surgery-financing",
+          "url": "https://cadunow.com/plastic-surgery-financing",
           "description": "Compare plastic surgery financing options. Find low-rate loans and 0% APR plans for reconstructive and cosmetic plastic surgery.",
           "serviceType": "Plastic Surgery Financing",
           "areaServed": "US"
