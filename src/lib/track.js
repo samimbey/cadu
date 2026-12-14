@@ -13,17 +13,21 @@ export function setCurrentPath(path) {
   currentPath = path;
 }
 
-export function getPreviousPath() {
-  return previousPath;
+// A page's own mount effects run before the layout records the new path,
+// so work out "from" relative to the URL actually showing right now.
+function fromPage(here) {
+  if (currentPath && currentPath !== here) return currentPath;
+  return previousPath || null;
 }
 
 export function track(eventName, properties = {}) {
   try {
+    const here = window.location.pathname;
     base44.analytics.track({
       eventName,
       properties: {
-        page: currentPath || window.location.pathname,
-        from_page: previousPath || null,
+        page: here,
+        from_page: fromPage(here),
         ...properties,
       },
     });
