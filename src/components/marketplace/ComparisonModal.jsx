@@ -3,8 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, X, Check, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { base44 } from "@/api/base44Client";
+import { track } from "@/lib/track";
 
-export default function ComparisonModal({ isOpen, onClose, options }) {
+export default function ComparisonModal({ isOpen, onClose, options, funnelContext = {} }) {
   if (options.length === 0) return null;
 
   const comparisonFields = [
@@ -121,7 +123,17 @@ export default function ComparisonModal({ isOpen, onClose, options }) {
                 {options.map((option) => (
                   <td key={option.id} className="text-center py-4 px-2">
                     <Button 
-                      onClick={() => window.open(option.applyUrl, '_blank')}
+                      onClick={() => {
+                        track("apply_now_clicked", {
+                          lender: option.name,
+                          lender_id: option.id,
+                          source: "compare",
+                          match_score: option.matchScore ?? null,
+                          ...funnelContext,
+                        });
+                        base44.entities.Click.create({ lender_name: option.name, lender_id: option.id, apply_url: option.applyUrl }).catch(() => {});
+                        window.open(option.applyUrl, '_blank');
+                      }}
                       className="w-full bg-secondary hover:bg-secondary/90"
                     >
                       Apply Now
