@@ -10,6 +10,7 @@ export default function ExplainMyBill() {
   const [image, setImage] = useState(null); // { file, previewUrl }
   const [explanation, setExplanation] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
   const fileInputRef = useRef(null);
   const cameraInputRef = useRef(null);
 
@@ -28,8 +29,13 @@ export default function ExplainMyBill() {
   const analyze = async () => {
     if (!image) return;
     setLoading(true);
+    setError(null);
 
-    const { file_url } = await base44.integrations.Core.UploadFile({ file: image.file });
+    try {
+    // Medical bills hold personal and health details, so they go to PRIVATE storage.
+    // The AI gets a link that expires in 5 minutes; nobody can open the file without a fresh signed link.
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file: image.file });
+    const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri, expires_in: 300 });
 
     const result = await base44.integrations.Core.InvokeLLM({
       prompt: `You are a medical billing specialist helping a patient understand their medical bill.
@@ -41,7 +47,7 @@ Analyze the attached medical bill image and return a JSON object with exactly th
 - "next_steps": array of strings with 2-4 actionable next steps for the patient
 
 Be concise and use simple language a non-expert can understand.`,
-      file_urls: [file_url],
+      file_urls: [signed_url],
       response_json_schema: {
         type: "object",
         properties: {
@@ -55,11 +61,17 @@ Be concise and use simple language a non-expert can understand.`,
     });
 
     setExplanation(result);
-    setLoading(false);
     track("bill_explained", {
       charges_count: result?.charges?.length ?? 0,
       flagged_count: result?.flagged?.length ?? 0,
     });
+    } catch (err) {
+      console.error("Explain My Bill failed:", err);
+      setError("We couldn't read that bill. Please try again with a clear photo.");
+      track("bill_explain_error");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -128,6 +140,9 @@ Be concise and use simple language a non-expert can understand.`,
               <X className="w-4 h-4 text-muted-foreground" />
             </button>
           </div>
+          {error && (
+            <p className="text-sm text-destructive">{error}</p>
+          )}
           {!explanation && (
             <Button onClick={analyze} disabled={loading} className="w-full">
               {loading ? (
