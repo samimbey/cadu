@@ -38,7 +38,7 @@ export default function CosmeticFinancing() {
     <div className="min-h-screen bg-white">
       <Helmet>
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/cosmetic-financing" />
+        <meta property="og:url" content="https://cadunow.com/cosmetic-financing" />
         <meta property="og:title" content="Cosmetic Surgery Financing — Compare Payment Plans | Cadu" />
         <meta property="og:description" content="Compare cosmetic surgery financing from top lenders. Find low-rate loans and 0% APR plans for rhinoplasty, breast augmentation, liposuction, and more." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -51,8 +51,8 @@ export default function CosmeticFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Cosmetic Surgery Financing", "item": "https://cadu.health/cosmetic-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Cosmetic Surgery Financing", "item": "https://cadunow.com/cosmetic-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
@@ -68,7 +68,7 @@ export default function CosmeticFinancing() {
           "@context": "https://schema.org",
           "@type": "FinancialService",
           "name": "Cadu — Cosmetic Surgery Financing",
-          "url": "https://cadu.health/cosmetic-financing",
+          "url": "https://cadunow.com/cosmetic-financing",
           "description": "Compare cosmetic surgery financing options. Find low-rate loans and payment plans for rhinoplasty, breast augmentation, liposuction, and more.",
           "serviceType": "Cosmetic Surgery Financing",
           "areaServed": "US"
