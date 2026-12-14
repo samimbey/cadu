@@ -55,7 +55,7 @@ export default function CreditForMedicalBills() {
         <title>Credit for Medical Bills — Compare Your Options | Cadu</title>
         <meta name="description" content="Compare credit options for medical bills including medical credit cards, personal loans, and healthcare lenders. Find the best way to pay your medical bills." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/credit-for-medical-bills" />
+        <meta property="og:url" content="https://cadunow.com/credit-for-medical-bills" />
         <meta property="og:title" content="Credit for Medical Bills — Compare Your Options | Cadu" />
         <meta property="og:description" content="Compare credit options for medical bills. Learn about medical credit cards, personal loans, and healthcare lenders to find the best fit for your situation." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -68,8 +68,8 @@ export default function CreditForMedicalBills() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Credit for Medical Bills", "item": "https://cadu.health/credit-for-medical-bills" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Credit for Medical Bills", "item": "https://cadunow.com/credit-for-medical-bills" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
