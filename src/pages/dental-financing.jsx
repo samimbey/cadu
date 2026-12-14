@@ -38,7 +38,7 @@ export default function DentalFinancing() {
     <div className="min-h-screen bg-white">
       <Helmet>
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/dental-financing" />
+        <meta property="og:url" content="https://cadunow.com/dental-financing" />
         <meta property="og:title" content="Dental Financing — Compare Payment Plans & Loans | Cadu" />
         <meta property="og:description" content="Compare dental financing options including 0% APR plans, bad credit dental loans, and instant approval options for implants, braces, crowns & more." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -51,8 +51,8 @@ export default function DentalFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Dental Financing", "item": "https://cadu.health/dental-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Dental Financing", "item": "https://cadunow.com/dental-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
@@ -68,7 +68,7 @@ export default function DentalFinancing() {
           "@context": "https://schema.org",
           "@type": "FinancialService",
           "name": "Cadu — Dental Financing",
-          "url": "https://cadu.health/dental-financing",
+          "url": "https://cadunow.com/dental-financing",
           "description": "Compare dental financing options and payment plans from top lenders. Find 0% APR offers for crowns, implants, braces, and more.",
           "serviceType": "Dental Financing",
           "areaServed": "US"
