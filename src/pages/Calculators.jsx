@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Calculator, DollarSign, TrendingUp, BarChart2, ArrowRight } from "lucide-react";
 import NavMenu from "@/components/marketplace/NavMenu";
 import { Helmet } from "react-helmet-async";
+import { track, trackOnce } from "@/lib/track";
 
 import LoanPaymentCalc from "@/components/calculators/LoanPaymentCalc";
 import AffordabilityCalc from "@/components/calculators/AffordabilityCalc";
@@ -80,7 +81,7 @@ export default function Calculators() {
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => { track("calculator_tab_selected", { calculator: tab.id }); setActiveTab(tab.id); }}
                 className={`p-4 rounded-xl border-2 text-left transition-all ${
                   isActive
                     ? "border-primary bg-primary text-primary-foreground shadow-md"
@@ -106,6 +107,8 @@ export default function Calculators() {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
             className="bg-white border border-border rounded-2xl p-6 sm:p-10 shadow-sm"
+            onPointerDownCapture={() => trackOnce(`calc_${activeTab}`, "calculator_used", { calculator: activeTab })}
+            onKeyDownCapture={() => trackOnce(`calc_${activeTab}`, "calculator_used", { calculator: activeTab })}
           >
             {ActiveComponent && <ActiveComponent />}
           </motion.div>
