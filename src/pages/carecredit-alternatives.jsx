@@ -44,7 +44,7 @@ export default function CarecreditAlternatives() {
         <title>CareCredit Alternatives | Compare Medical Financing Options | Cadu</title>
         <meta name="description" content="Looking for CareCredit alternatives? Compare medical financing options, payment plans, and lenders that may offer better rates or terms for your situation." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/carecredit-alternatives" />
+        <meta property="og:url" content="https://cadunow.com/carecredit-alternatives" />
         <meta property="og:title" content="CareCredit Alternatives | Compare Medical Financing Options | Cadu" />
         <meta property="og:description" content="Looking for CareCredit alternatives? Compare medical financing options, payment plans, and lenders that may offer better rates or terms for your situation." />
         <meta property="og:site_name" content="Cadu" />
