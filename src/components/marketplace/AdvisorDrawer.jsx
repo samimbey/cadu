@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Sparkles, Send, Loader2, Bot, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { AnimatePresence, motion } from "framer-motion";
+import { track } from "@/lib/track";
 
 const LENDERS = [
   { id: "carecredit", name: "CareCredit", applyUrl: "https://www.carecredit.com/apply/", info: "0%–32.99% APR, $200–$25,000, good credit, 6–60 mo, wide provider network" },
@@ -38,6 +39,7 @@ function MessageBubble({ message }) {
   const handleLinkClick = (href) => {
     const lender = LENDERS.find(l => l.applyUrl === href || href.startsWith(new URL(l.applyUrl).origin));
     if (lender) {
+      track("apply_now_clicked", { lender: lender.name, lender_id: lender.id, source: "advisor" });
       base44.entities.Click.create({
         lender_name: lender.name,
         lender_id: lender.id,
@@ -100,6 +102,7 @@ export default function AdvisorDrawer({ open, onOpenChange }) {
     const text = input.trim();
     setInput("");
 
+    track("advisor_message_sent", { message_number: messages.filter(m => m.role === "user").length + 1 });
     const newMessages = [...messages, { role: "user", content: text }];
     setMessages(newMessages);
     setLoading(true);
