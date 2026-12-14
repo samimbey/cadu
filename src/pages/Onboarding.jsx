@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { track, amountBucket } from "@/lib/track";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
@@ -37,6 +38,19 @@ export default function Onboarding() {
     setFormData((prev) => ({ ...prev, ...updates }));
   };
 
+  const STEP_NAMES = { 1: "amount", 2: "credit", 3: "procedure", 4: "details" };
+
+  // Funnel step: visitor reached the onboarding form.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    track("onboarding_started", { procedure_hint: params.get("procedure") || null });
+  }, []);
+
+  const goToStep = (from, to) => {
+    track("onboarding_step_completed", { step: from, step_name: STEP_NAMES[from] });
+    setCurrentStep(to);
+  };
+
   const handleComplete = async () => {
     setIsLoading(true);
     try {
@@ -45,12 +59,20 @@ export default function Onboarding() {
         onboarding_completed: true,
         saved_options: [],
       });
+      track("onboarding_step_completed", { step: 4, step_name: STEP_NAMES[4] });
+      track("onboarding_completed", {
+        procedure: formData.procedure_type || null,
+        credit: formData.credit_score_range || null,
+        amount_bucket: amountBucket(formData.desired_amount),
+        employment: formData.employment_status || null,
+      });
       navigate(
         createPageUrl("Marketplace") +
           `?amount=${formData.desired_amount}&credit=${formData.credit_score_range}&procedure=${formData.procedure_type}`
       );
     } catch (error) {
       console.error("Error saving profile:", error);
+      track("onboarding_error", { step: 4 });
     } finally {
       setIsLoading(false);
     }
@@ -59,11 +81,11 @@ export default function Onboarding() {
   const renderStep = () => {
     switch (currentStep) {
       case 1:
-        return <AmountStep data={formData} onChange={updateFormData} onNext={() => setCurrentStep(2)} />;
+        return <AmountStep data={formData} onChange={updateFormData} onNext={() => goToStep(1, 2)} />;
       case 2:
-        return <CreditStep data={formData} onChange={updateFormData} onNext={() => setCurrentStep(3)} onBack={() => setCurrentStep(1)} />;
+        return <CreditStep data={formData} onChange={updateFormData} onNext={() => goToStep(2, 3)} onBack={() => setCurrentStep(1)} />;
       case 3:
-        return <ProcedureStep data={formData} onChange={updateFormData} onNext={() => setCurrentStep(4)} onBack={() => setCurrentStep(2)} />;
+        return <ProcedureStep data={formData} onChange={updateFormData} onNext={() => goToStep(3, 4)} onBack={() => setCurrentStep(2)} />;
       case 4:
         return <DetailsStep data={formData} onChange={updateFormData} onComplete={handleComplete} onBack={() => setCurrentStep(3)} isLoading={isLoading} />;
       default:
