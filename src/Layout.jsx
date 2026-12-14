@@ -5,9 +5,36 @@ import MobileNav from "@/components/MobileNav";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import LegacyRedirect from "@/components/LegacyRedirect";
+import { useEffect } from "react";
+import { setCurrentPath, track } from "@/lib/track";
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
+
+  // Keep track of the current and previous page for funnel attribution.
+  useEffect(() => {
+    setCurrentPath(location.pathname);
+  }, [location.pathname]);
+
+  // Funnel step: any click on a "find my options" style link (to Onboarding or Marketplace).
+  useEffect(() => {
+    const onClick = (e) => {
+      const link = e.target.closest?.("a[href]");
+      if (!link) return;
+      const url = new URL(link.href, window.location.origin);
+      if (url.origin !== window.location.origin) return;
+      const dest = url.pathname.toLowerCase();
+      if (dest.startsWith("/onboarding") || dest.startsWith("/marketplace")) {
+        track("cta_clicked", {
+          destination: dest.startsWith("/onboarding") ? "onboarding" : "marketplace",
+          procedure: url.searchParams.get("procedure") || null,
+          link_text: (link.textContent || "").trim().slice(0, 40),
+        });
+      }
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   return (
     <HelmetProvider>
