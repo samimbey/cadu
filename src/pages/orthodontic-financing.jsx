@@ -44,7 +44,7 @@ export default function OrthodonticFinancing() {
         <title>Orthodontic Financing — Compare Braces & Invisalign Payment Plans | Cadu</title>
         <meta name="description" content="Compare orthodontic financing for braces, Invisalign, and clear aligners. Find 0% APR payment plans and low-rate loans. Bad credit options available." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/orthodontic-financing" />
+        <meta property="og:url" content="https://cadunow.com/orthodontic-financing" />
         <meta property="og:title" content="Orthodontic Financing — Compare Braces & Invisalign Payment Plans | Cadu" />
         <meta property="og:description" content="Compare orthodontic financing for braces and Invisalign. Find 0% APR plans and low-rate loans for orthodontic treatment." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -57,8 +57,8 @@ export default function OrthodonticFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Orthodontic Financing", "item": "https://cadu.health/orthodontic-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Orthodontic Financing", "item": "https://cadunow.com/orthodontic-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
@@ -74,7 +74,7 @@ export default function OrthodonticFinancing() {
           "@context": "https://schema.org",
           "@type": "FinancialService",
           "name": "Cadu — Orthodontic Financing",
-          "url": "https://cadu.health/orthodontic-financing",
+          "url": "https://cadunow.com/orthodontic-financing",
           "description": "Compare orthodontic financing options. Find 0% APR payment plans and low-rate loans for braces, Invisalign, and clear aligners.",
           "serviceType": "Orthodontic Financing",
           "areaServed": "US"
