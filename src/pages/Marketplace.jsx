@@ -16,6 +16,7 @@ import ComparisonModal from "@/components/marketplace/ComparisonModal";
 import FilterBar from "@/components/marketplace/FilterBar";
 import NavMenu from "@/components/marketplace/NavMenu";
 import AdvisorDrawer from "@/components/marketplace/AdvisorDrawer";
+import { track, amountBucket } from "@/lib/track";
 
 // Healthcare finance options data
 const financeOptions = [
@@ -318,6 +319,19 @@ export default function Marketplace() {
 
   const isOnboarded = userProfile?.onboarding_completed;
 
+  const funnelContext = {
+    procedure,
+    credit,
+    amount_bucket: amountBucket(amount),
+    personalized: urlParams.has("credit") || urlParams.has("procedure"),
+  };
+
+  // Funnel step: offers shown.
+  useEffect(() => {
+    track("marketplace_viewed", funnelContext);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Calculate match scores based on user profile
   const calculateMatchScore = (option) => {
     let score = option.matchScore;
@@ -403,6 +417,9 @@ export default function Marketplace() {
   }, [filters, credit, procedure, amount]);
 
   const toggleCompare = (option) => {
+    if (!compareList.find(o => o.id === option.id)) {
+      track("compare_added", { lender_id: option.id });
+    }
     setCompareList(prev => {
       if (prev.find(o => o.id === option.id)) {
         return prev.filter(o => o.id !== option.id);
@@ -415,6 +432,7 @@ export default function Marketplace() {
   };
 
   const handleFilterChange = (key, value) => {
+    track("marketplace_filter_changed", { filter: key, value: String(value) });
     setFilters(prev => ({ ...prev, [key]: value }));
   };
 
@@ -556,7 +574,7 @@ export default function Marketplace() {
               <span className="text-sm font-medium">
                 {compareList.length} selected
               </span>
-              <Button onClick={() => setShowComparison(true)}>
+              <Button onClick={() => { track("compare_opened", { count: compareList.length }); setShowComparison(true); }}>
                 <Scale className="w-4 h-4 mr-2" />
                 Compare
               </Button>
@@ -575,6 +593,7 @@ export default function Marketplace() {
               onSelect={() => {}}
               onCompare={toggleCompare}
               isComparing={compareList.some(o => o.id === option.id)}
+              funnelContext={funnelContext}
               hideMatchScore={false}
             />
           ))}
@@ -603,11 +622,12 @@ export default function Marketplace() {
         isOpen={showComparison}
         onClose={() => setShowComparison(false)}
         options={compareList}
+        funnelContext={funnelContext}
       />
 
       {/* Advisor FAB — visible to all users */}
       <button
-        onClick={() => setShowAdvisor(true)}
+        onClick={() => { track("advisor_opened", { procedure }); setShowAdvisor(true); }}
         className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-[199] flex items-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-full shadow-lg hover:bg-primary/90 transition-all"
       >
         <Sparkles className="w-4 h-4" />
