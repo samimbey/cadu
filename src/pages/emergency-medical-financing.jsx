@@ -44,7 +44,7 @@ export default function EmergencyMedicalFinancing() {
         <title>Emergency Medical Financing — Cover Unexpected Bills Fast | Cadu</title>
         <meta name="description" content="Need financing for an emergency medical bill? Compare fast personal loans and medical credit options to cover ER visits, ambulance fees, and urgent care costs." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://cadu.health/emergency-medical-financing" />
+        <meta property="og:url" content="https://cadunow.com/emergency-medical-financing" />
         <meta property="og:title" content="Emergency Medical Financing — Cover Unexpected Bills Fast | Cadu" />
         <meta property="og:description" content="Compare fast financing options for emergency medical bills. Get funded quickly to cover ER visits, ambulance fees, and urgent care costs." />
         <meta property="og:image" content="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/699ddfc1277ab7410d96d61c/cc2dd15c6_ChatGPTImageFeb24202602_23_35PM.png" />
@@ -57,8 +57,8 @@ export default function EmergencyMedicalFinancing() {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadu.health" },
-            { "@type": "ListItem", "position": 2, "name": "Emergency Medical Financing", "item": "https://cadu.health/emergency-medical-financing" }
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cadunow.com" },
+            { "@type": "ListItem", "position": 2, "name": "Emergency Medical Financing", "item": "https://cadunow.com/emergency-medical-financing" }
           ]
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
