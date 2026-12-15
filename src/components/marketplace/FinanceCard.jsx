@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { base44 } from "@/api/base44Client";
 import { track } from "@/lib/track";
+import { accessFor, ctaLabelFor } from "@/lib/lenderAccess";
 import { useState } from "react";
 
 const LOGO_BASE = "https://media.base44.com/images/public/699ddfc1277ab7410d96d61c/";
@@ -174,6 +175,11 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
               <Building2 className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               <span><span className="font-semibold">Ask your hospital:</span> offered through hospital billing offices that use {option.name}.</span>
             </p>
+          ) : (option.access === "find_provider" || option.access === "ask_provider") ? (
+            <p className="flex items-start gap-1.5 text-xs text-blue-800 mb-3">
+              <Building2 className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+              <span><span className="font-semibold">Through your provider:</span> only available at practices that offer {option.name}.</span>
+            </p>
           ) : option.promoOffer ? (
             <TooltipProvider>
               <Tooltip>
@@ -217,6 +223,7 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
                   lender: option.name,
                   lender_id: option.id,
                   source: "card",
+                  cta_type: accessFor(option.id),
                   position: index + 1,
                   match_score: option.matchScore ?? null,
                   ...funnelContext,
@@ -226,7 +233,7 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
               }}
               className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
             >
-              View Offer
+              {ctaLabelFor(option.id)}
               <ExternalLink className="w-4 h-4 ml-1" />
             </Button>
           </div>

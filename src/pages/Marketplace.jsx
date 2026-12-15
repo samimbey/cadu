@@ -17,6 +17,7 @@ import FilterBar from "@/components/marketplace/FilterBar";
 import NavMenu from "@/components/marketplace/NavMenu";
 import AdvisorDrawer from "@/components/marketplace/AdvisorDrawer";
 import { track, amountBucket } from "@/lib/track";
+import { accessFor } from "@/lib/lenderAccess";
 
 // Healthcare finance options data
 const financeOptions = [
@@ -99,7 +100,7 @@ const financeOptions = [
     applicationTime: "Minutes",
     fundingTime: "Instant decision",
     features: ["High credit limits", "Multiple promo options", "Provider partnership", "Recurring charges"],
-    applyUrl: "https://goalphaeon.com/",
+    applyUrl: "https://goalphaeon.com/doctor-locator",
     procedures: ["cosmetic", "dental", "vision", "dermatology"],
     matchScore: 82,
     featured: true,
@@ -120,7 +121,7 @@ const financeOptions = [
     applicationTime: "2 minutes",
     fundingTime: "Same day",
     features: ["Mobile app", "Extended terms", "Large network", "Easy payments"],
-    applyUrl: "https://www.greensky.com/",
+    applyUrl: "https://www.greensky.com/patient-solutions-faq/",
     procedures: ["dental", "cosmetic", "hearing", "general_medical"],
     matchScore: 78,
     featured: false,
@@ -162,7 +163,7 @@ const financeOptions = [
     applicationTime: "1 minute",
     fundingTime: "Instant decision",
     features: ["Quick process", "No hidden fees", "Vet focused", "Simple application"],
-    applyUrl: "https://scratchpay.com/",
+    applyUrl: "https://scratchpay.com/practices/search",
     procedures: ["veterinary", "dental", "vision"],
     matchScore: 86,
     featured: false,
@@ -183,7 +184,7 @@ const financeOptions = [
     applicationTime: "30 seconds",
     fundingTime: "Instant",
     features: ["Broad eligibility", "No hard credit check", "Quick application", "Flexible terms"],
-    applyUrl: "https://sunbit.com/",
+    applyUrl: "https://sunbit.com/consumer/shop-directory",
     procedures: ["dental", "vision", "veterinary", "hearing"],
     matchScore: 90,
     featured: false,
@@ -204,7 +205,7 @@ const financeOptions = [
     applicationTime: "30 seconds",
     fundingTime: "Instant decision",
     features: ["Broad eligibility", "No hard credit check", "True 0% APR", "No data selling"],
-    applyUrl: "https://withcherry.com/consumers",
+    applyUrl: "https://withcherry.com/general-finder",
     procedures: ["dental", "cosmetic", "vision", "veterinary", "hearing", "general_medical", "other"],
     matchScore: 91,
     featured: true,
@@ -277,7 +278,7 @@ const financeOptions = [
 // Promos where interest is charged back to the start date if the balance isn't paid in full in time.
 const DEFERRED_INTEREST = new Set(["carecredit", "alphaeon", "greensky"]);
 // Plans a patient gets through their hospital or provider's billing office, not by applying directly.
-const VIA_PROVIDER = new Set(["accessone", "carepayment"]);
+const VIA_PROVIDER = new Set(["accessone", "carepayment", "payzen"]);
 const CREDIT_RANK = { poor: 0, fair: 1, good: 2, excellent: 3 };
 const CREDIT_LABEL = { excellent: "Excellent credit", good: "Good credit", fair: "Fair credit", poor: "Credit below 620", unknown: "Credit not sure" };
 const PROCEDURE_LABEL = { general_medical: "General medical", dental: "Dental", cosmetic: "Cosmetic", vision: "Vision", fertility: "Fertility", bariatric: "Weight loss", cardiology: "Cardiology", hearing: "Hearing", other: "Other" };
@@ -383,6 +384,7 @@ export default function Marketplace() {
       lowCreditOk: opt.minCredit === "poor",
       deferredInterest: DEFERRED_INTEREST.has(opt.id),
       viaProvider: VIA_PROVIDER.has(opt.id),
+      access: accessFor(opt.id),
     }));
 
     // Apply filters

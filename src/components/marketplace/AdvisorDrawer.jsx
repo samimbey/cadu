@@ -6,30 +6,42 @@ import { Sparkles, Send, Loader2, Bot, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { AnimatePresence, motion } from "framer-motion";
 import { track } from "@/lib/track";
+import { accessFor } from "@/lib/lenderAccess";
 
 const LENDERS = [
   { id: "carecredit", name: "CareCredit", applyUrl: "https://www.carecredit.com/apply/", info: "0%–32.99% APR, $200–$25,000, good credit, 6–60 mo, wide provider network" },
   { id: "prosper", name: "Prosper Healthcare Lending", applyUrl: "https://www.prosper.com/healthcare", info: "8.99%–35.99% APR, $2,000–$50,000, fair credit, 24–72 mo, fixed rates" },
   { id: "lendingclub", name: "Happen Bank (formerly LendingClub)", applyUrl: "https://www.happen.com/financing-solutions/health-wellness", info: "5.96%–35.99% APR, $1,000–$75,000, fair credit, 24–84 mo" },
-  { id: "alphaeon", name: "Alphaeon Credit", applyUrl: "https://goalphaeon.com/", info: "0%–32.99% APR, $250–$25,000, good credit, elective/cosmetic focus" },
-  { id: "greensky", name: "GreenSky", applyUrl: "https://www.greensky.com/", info: "0%–29.99% APR, $500–$25,000, good credit, up to 144 mo" },
+  { id: "alphaeon", name: "Alphaeon Credit", applyUrl: "https://goalphaeon.com/doctor-locator", info: "0%–32.99% APR, $250–$25,000, good credit, elective/cosmetic focus" },
+  { id: "greensky", name: "GreenSky", applyUrl: "https://www.greensky.com/patient-solutions-faq/", info: "0%–29.99% APR, $500–$25,000, good credit, up to 144 mo" },
   { id: "accessone", name: "AccessOne", applyUrl: "https://accessonepay.com/patients/", info: "0% or low-interest plans, no min or max balance, no credit check required" },
-  { id: "scratchpay", name: "Scratchpay", applyUrl: "https://scratchpay.com/", info: "0%–36% APR, $200–$10,000, fair credit, 12–24 mo, quick process" },
-  { id: "sunbit", name: "Sunbit", applyUrl: "https://sunbit.com/", info: "0%–35.99% APR, $50–$20,000, broad eligibility, soft credit check, 3–72 mo" },
-  { id: "cherry", name: "Cherry", applyUrl: "https://withcherry.com/consumers", info: "0%–35.99% APR, $35–$65,000, fair credit, true 0% APR, no hard credit check" },
+  { id: "scratchpay", name: "Scratchpay", applyUrl: "https://scratchpay.com/practices/search", info: "0%–36% APR, $200–$10,000, fair credit, 12–24 mo, quick process" },
+  { id: "sunbit", name: "Sunbit", applyUrl: "https://sunbit.com/consumer/shop-directory", info: "0%–35.99% APR, $50–$20,000, broad eligibility, soft credit check, 3–72 mo" },
+  { id: "cherry", name: "Cherry", applyUrl: "https://withcherry.com/general-finder", info: "0%–35.99% APR, $35–$65,000, fair credit, true 0% APR, no hard credit check" },
   { id: "payzen", name: "PayZen", applyUrl: "https://payzen.com/patient-financing/", info: "0% interest, any amount, AI-powered personalized plans" },
   { id: "patientfi", name: "PatientFi", applyUrl: "https://search.patientfi.com/", info: "5.99%–34.99% APR, $200–$60,000, good credit, soft credit check" },
   { id: "carepayment", name: "CarePayment", applyUrl: "https://www.carepayment.com/for-patients/", info: "0% APR, no min or max balance, no credit check, enroll through a participating hospital's billing office" },
 ];
 
-const LENDER_LIST = LENDERS.map(l => `- ${l.name} (apply: ${l.applyUrl}): ${l.info}`).join("\n");
+const ACCESS_NOTE = {
+  direct: "patients apply online directly",
+  find_provider: "only offered at enrolled providers; link is the lender's provider search",
+  ask_provider: "only offered at enrolled providers; patient should ask their provider",
+  hospital: "offered through a hospital's billing office",
+};
+
+const LENDER_LIST = LENDERS.map(l => `- ${l.name} (link: ${l.applyUrl}; ${ACCESS_NOTE[accessFor(l.id)]}): ${l.info}`).join("\n");
 
 const SYSTEM_PROMPT = `You are Cadu's friendly Financing Advisor — a knowledgeable guide helping users find the best healthcare financing options.
 
-You know about these lenders on the Cadu marketplace (always include the apply link when recommending a lender):
+You know about these lenders on the Cadu marketplace (always include the link when recommending a lender):
 ${LENDER_LIST}
 
-IMPORTANT: When recommending lenders, ALWAYS include their apply link as a markdown hyperlink, e.g. [Apply to CareCredit](https://www.carecredit.com/apply/). Never say you can't provide links.
+IMPORTANT: When recommending lenders, ALWAYS include their link as a markdown hyperlink, and word it to match how patients get that lender:
+- Applies directly: e.g. [Apply to CareCredit](https://www.carecredit.com/apply/).
+- Only at enrolled providers: e.g. [Find a provider that offers Cherry](https://withcherry.com/general-finder), and suggest asking their provider which plans they accept. Never tell someone to "apply" to these on their own.
+- Through a hospital: e.g. [How to enroll in CarePayment](https://www.carepayment.com/for-patients/), and tell them to ask their hospital's billing office.
+Never say you can't provide links.
 
 Be extremely brief — 1-2 sentences max per response. No disclaimers, no filler, no long intros. Ask one clarifying question at a time. Only give detail if explicitly asked.`;
 
@@ -39,7 +51,7 @@ function MessageBubble({ message }) {
   const handleLinkClick = (href) => {
     const lender = LENDERS.find(l => l.applyUrl === href || href.startsWith(new URL(l.applyUrl).origin));
     if (lender) {
-      track("apply_now_clicked", { lender: lender.name, lender_id: lender.id, source: "advisor" });
+      track("apply_now_clicked", { lender: lender.name, lender_id: lender.id, source: "advisor", cta_type: accessFor(lender.id) });
       base44.entities.Click.create({
         lender_name: lender.name,
         lender_id: lender.id,
