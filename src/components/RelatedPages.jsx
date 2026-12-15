@@ -15,6 +15,7 @@ const allPages = [
   { label: "Can't Afford a Medical Bill?", page: "cant-afford-medical-bill" },
   { label: "Emergency Medical Financing", page: "emergency-medical-financing" },
   { label: "Credit for Medical Bills", page: "credit-for-medical-bills" },
+  { label: "Explain My Medical Bill (Free Tool)", page: "ExplainMyBill" },
 ];
 
 export default function RelatedPages({ currentPage }) {
