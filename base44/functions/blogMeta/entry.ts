@@ -48,7 +48,9 @@ Deno.serve(async (req) => {
     // Only redirect real browsers, not crawlers
     var ua = navigator.userAgent;
     if (ua && !ua.match(/linkedinbot|twitterbot|facebookexternalhit|slackbot|bot|crawler/i)) {
-      window.location.href = "${postUrl}";
+      // Forward the original referrer (e.g. linkedin.com) so the site can attribute the visit.
+      var src = document.referrer ? "&src=" + encodeURIComponent(document.referrer) : "";
+      window.location.replace("${postUrl}" + src);
     }
   <\/script>
 </head>
