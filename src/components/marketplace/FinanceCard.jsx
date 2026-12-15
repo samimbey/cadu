@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { ExternalLink, Star, Check, Info, Heart } from "lucide-react";
+import { ExternalLink, Check, Info, AlertTriangle, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { base44 } from "@/api/base44Client";
@@ -25,19 +25,20 @@ const LENDER_LOGOS = {
   carepayment: "732d367a68ba7ef6376c1f88514bea2e_lender-carepayment.jpg",
 };
 
-function LenderLogo({ option }) {
+export function LenderLogo({ option, size = "md" }) {
   const [failed, setFailed] = useState(false);
   const file = LENDER_LOGOS[option.id];
   const initials = option.name.split(" ").map(w => w[0]).slice(0, 2).join("");
+  const box = size === "sm" ? "w-9 h-9 rounded-lg" : "w-14 h-14 rounded-xl";
   if (!file || failed) {
     return (
-      <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-        <span className="text-primary-foreground font-bold text-lg">{initials}</span>
+      <div className={cn(box, "bg-primary flex items-center justify-center flex-shrink-0")}>
+        <span className={cn("text-primary-foreground font-bold", size === "sm" ? "text-xs" : "text-lg")}>{initials}</span>
       </div>
     );
   }
   return (
-    <div className="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center flex-shrink-0 overflow-hidden">
+    <div className={cn(box, "bg-white border border-slate-200 flex items-center justify-center flex-shrink-0 overflow-hidden")}>
       <img
         src={LOGO_BASE + file}
         alt={`${option.name} logo`}
@@ -49,13 +50,49 @@ function LenderLogo({ option }) {
   );
 }
 
-export default function FinanceCard({ option, index, isSelected, onSelect, onCompare, isComparing, hideMatchScore, funnelContext = {} }) {
-  const getMatchLabel = (score) => {
-    if (score >= 90) return { label: "Highly Compatible", color: "bg-emerald-100 text-emerald-700 border-emerald-200" };
-    if (score >= 75) return { label: "Strong Approval Odds", color: "bg-blue-100 text-blue-700 border-blue-200" };
-    if (score >= 60) return { label: "Likely Match", color: "bg-amber-100 text-amber-700 border-amber-200" };
-    return { label: "Possible Match", color: "bg-slate-100 text-slate-700 border-slate-200" };
-  };
+const CREDIT_NEEDED = { poor: "Low or none OK", fair: "Fair (620+)", good: "Good (680+)", excellent: "Excellent (720+)" };
+const EST_TERM = 24;
+
+const nums = (s) => (String(s || "").match(/\d[\d,]*(\.\d+)?/g) || []).map(n => parseFloat(n.replace(/,/g, "")));
+
+function monthlyPayment(principal, aprPct, months) {
+  const r = aprPct / 1200;
+  if (r === 0) return principal / months;
+  return (principal * r) / (1 - Math.pow(1 + r, -months));
+}
+
+// Rough monthly payment range for the visitor's amount, from the lender's APR range and terms.
+function estimatePayment(option, amount) {
+  if (!amount) return null;
+  const aprs = nums(option.aprRange);
+  if (!aprs.length) return null;
+  const lowApr = aprs[0];
+  const highApr = aprs.length > 1 ? aprs[aprs.length - 1] : (/low interest/i.test(option.aprRange) ? null : aprs[0]);
+  const terms = nums(option.repaymentTerms);
+  let months = EST_TERM;
+  if (terms.length >= 2) months = Math.min(Math.max(EST_TERM, terms[0]), terms[terms.length - 1]);
+  else if (terms.length === 1 && /up to/i.test(option.repaymentTerms)) months = Math.min(EST_TERM, terms[0]);
+  const lo = Math.round(monthlyPayment(amount, lowApr, months));
+  const hi = highApr == null ? null : Math.round(monthlyPayment(amount, highApr, months));
+  const range = nums(option.loanRange);
+  let rangeNote = null;
+  if (range.length >= 2) {
+    if (amount > range[1]) rangeNote = `This lender's max is $${range[1].toLocaleString()} — less than your $${amount.toLocaleString()}.`;
+    else if (amount < range[0]) rangeNote = `This lender's minimum is $${range[0].toLocaleString()}.`;
+  }
+  return { lo, hi, months, rangeNote };
+}
+
+function fitBadge(option) {
+  if (option.creditFit === true) return { label: "Fits your credit", color: "bg-emerald-100 text-emerald-700 border-emerald-200" };
+  if (option.creditFit === false) return { label: "Harder to qualify with your credit", color: "bg-amber-50 text-amber-800 border-amber-200" };
+  if (option.lowCreditOk) return { label: "Low or no credit OK", color: "bg-emerald-100 text-emerald-700 border-emerald-200" };
+  return null;
+}
+
+export default function FinanceCard({ option, index, isSelected, onSelect, onCompare, isComparing, hideMatchScore, funnelContext = {}, amount }) {
+  const est = estimatePayment(option, amount);
+  const badge = !hideMatchScore ? fitBadge(option) : null;
 
   return (
     <motion.div
@@ -67,35 +104,21 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
         "relative overflow-hidden transition-all duration-300 hover:shadow-lg",
         isSelected && "ring-2 ring-primary shadow-lg"
       )}>
-        {!hideMatchScore && option.matchScore && (() => {
-          const { label, color } = getMatchLabel(option.matchScore);
-          return (
-            <div className={cn("absolute top-3 right-3 text-[10px] font-semibold px-2 py-0.5 rounded-full border", color)}>
-              {label}
-            </div>
-          );
-        })()}
         <CardContent className="p-6">
+          {badge && (
+            <div className={cn("inline-block mb-3 text-[11px] font-semibold px-2 py-0.5 rounded-full border", badge.color)}>
+              {badge.label}
+            </div>
+          )}
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3">
               <LenderLogo option={option} />
               <div>
                 <div>
-                  <h3 className="font-bold text-lg text-foreground">{option.name}</h3>
-                </div>
-                <div className="flex items-center gap-1 mt-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star 
-                      key={i} 
-                      className={cn(
-                        "w-3.5 h-3.5",
-                        i < Math.floor(option.rating) 
-                          ? "text-amber-400 fill-amber-400" 
-                          : "text-slate-200"
-                      )} 
-                    />
-                  ))}
-                  <span className="text-xs text-muted-foreground ml-1">({option.reviews.toLocaleString()})</span>
+                  <h3 className="font-bold text-lg text-foreground leading-tight">{option.name}</h3>
+                  {option.repaymentTerms && (
+                    <p className="text-xs text-muted-foreground mt-0.5">Terms: {option.repaymentTerms}</p>
+                  )}
                 </div>
               </div>
             </div>
@@ -106,6 +129,23 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
             {option.description}
           </p>
 
+          {est && (
+            <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 mb-4">
+              <p className="text-xs text-muted-foreground">Estimated monthly payment</p>
+              <p className="text-lg font-bold text-foreground">
+                {est.hi == null
+                  ? `From $${est.lo.toLocaleString()}/mo`
+                  : est.lo === est.hi
+                    ? `About $${est.lo.toLocaleString()}/mo`
+                    : `$${est.lo.toLocaleString()} – $${est.hi.toLocaleString()}/mo`}
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                For ${amount.toLocaleString()} over {est.months} months, depending on the rate you're offered. Estimate only.
+              </p>
+              {est.rangeNote && <p className="text-[11px] text-amber-700 mt-1">{est.rangeNote}</p>}
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-4 mb-4">
             <div className="bg-muted/50 rounded-lg p-3">
               <p className="text-xs text-muted-foreground">APR Range</p>
@@ -113,7 +153,7 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
             </div>
             <div className="bg-muted/50 rounded-lg p-3">
               <p className="text-xs text-muted-foreground">Credit Needed</p>
-              <p className="font-bold text-foreground capitalize">{option.minCredit}</p>
+              <p className="font-bold text-foreground">{CREDIT_NEEDED[option.minCredit] || option.minCredit}</p>
             </div>
             <div className="bg-muted/50 rounded-lg p-3">
               <p className="text-xs text-muted-foreground">Loan Range</p>
@@ -134,6 +174,24 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
               </TooltipProvider>
             </div>
           </div>
+
+          {option.deferredInterest && (
+            <div className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 mb-4">
+              <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-amber-900 leading-relaxed">
+                <span className="font-semibold">Watch out for deferred interest.</span> If the promo balance isn't paid in full by the end of the promo period, you may be charged interest back to the original purchase date.
+              </p>
+            </div>
+          )}
+
+          {option.viaProvider && (
+            <div className="flex gap-2 rounded-lg border border-blue-200 bg-blue-50 p-3 mb-4">
+              <Building2 className="w-4 h-4 text-blue-700 flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-blue-900 leading-relaxed">
+                <span className="font-semibold">Ask your hospital first.</span> {option.name} is offered through participating hospitals and providers — call your provider's billing office and ask if they use it.
+              </p>
+            </div>
+          )}
 
           <div className="space-y-2 mb-4">
             <p className="text-xs font-medium text-muted-foreground">Key Features:</p>
