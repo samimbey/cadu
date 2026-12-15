@@ -142,19 +142,29 @@ export default function DentalFinancing() {
           </div>
         </motion.section>
 
-        {/* Featured blog post */}
+        {/* Dental cost guides */}
         <div className="py-8 border-t border-border">
-          <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">From the blog</p>
-          <Link
-            to="/Blog?post=clearchoice-dental-implants-cost-2026-financing-guide"
-            className="flex items-center justify-between p-5 border border-border rounded-xl hover:border-primary hover:bg-secondary transition-colors group"
-          >
-            <div>
-              <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Clear Choice Dental Implants Cost 2026: A Complete Financing Guide</p>
-              <p className="text-xs text-muted-foreground mt-1">Discover the real costs of ClearChoice dental implants and learn how to secure the best monthly payment plan.</p>
-            </div>
-            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0 ml-4" />
-          </Link>
+          <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">Dental procedure cost guides</p>
+          <div className="space-y-3">
+            {[
+              { slug: "dental-crown-cost", title: "Dental Crown Cost: Prices by Material, With and Without Insurance", desc: "What a crown costs, what insurance covers, and monthly payment examples." },
+              { slug: "root-canal-cost", title: "Root Canal Cost: Front Tooth vs. Molar, Insurance and Payment Options", desc: "Typical prices by tooth, plus the crown that often follows." },
+              { slug: "tooth-extraction-cost", title: "Tooth Extraction Cost: Simple, Surgical and Wisdom Teeth Prices", desc: "Extraction and anesthesia costs, and what replacing a tooth adds." },
+              { slug: "clearchoice-dental-implants-cost-2026-financing-guide", title: "ClearChoice Dental Implants Cost: A Complete Financing Guide", desc: "Full-arch implant pricing and how to plan monthly payments." },
+            ].map(({ slug, title, desc }) => (
+              <Link
+                key={slug}
+                to={`/Blog?post=${slug}`}
+                className="flex items-center justify-between p-5 border border-border rounded-xl hover:border-primary hover:bg-secondary transition-colors group"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{title}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{desc}</p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0 ml-4" />
+              </Link>
+            ))}
+          </div>
         </div>
 
         <p className="text-xs text-muted-foreground py-8 border-t border-border">Cadu operates an informational marketplace and is not a lender, creditor, or financial advisor. Cadu does not originate loans or make credit decisions. If you choose to submit information, it may be shared with independent third-party financial service providers who may contact you. Cadu may receive compensation from providers when users click links or obtain financing. All credit decisions are made solely by the applicable provider. Displayed rates and terms are approximate and subject to change. Consent to communications is not required to obtain financing.</p>
