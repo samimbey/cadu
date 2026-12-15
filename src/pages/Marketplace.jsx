@@ -11,7 +11,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 
 import { Helmet } from "react-helmet-async";
-import FinanceCard from "@/components/marketplace/FinanceCard";
+import FinanceCard, { LenderLogo } from "@/components/marketplace/FinanceCard";
 import ComparisonModal from "@/components/marketplace/ComparisonModal";
 import FilterBar from "@/components/marketplace/FilterBar";
 import NavMenu from "@/components/marketplace/NavMenu";
@@ -274,15 +274,26 @@ const financeOptions = [
   },
 ];
 
+// Promos where interest is charged back to the start date if the balance isn't paid in full in time.
+const DEFERRED_INTEREST = new Set(["carecredit", "alphaeon", "greensky"]);
+// Plans a patient gets through their hospital or provider's billing office, not by applying directly.
+const VIA_PROVIDER = new Set(["accessone", "carepayment"]);
+const CREDIT_RANK = { poor: 0, fair: 1, good: 2, excellent: 3 };
+const CREDIT_LABEL = { excellent: "Excellent credit", good: "Good credit", fair: "Fair credit", poor: "Credit below 620", unknown: "Credit not sure" };
+const PROCEDURE_LABEL = { general_medical: "General medical", dental: "Dental", cosmetic: "Cosmetic", vision: "Vision", fertility: "Fertility", bariatric: "Weight loss", cardiology: "Cardiology", hearing: "Hearing", other: "Other" };
+
 export default function Marketplace() {
   const urlParams = new URLSearchParams(window.location.search);
+  const personalized = urlParams.has("credit") && Boolean(urlParams.get("credit"));
   const amount = parseInt(urlParams.get("amount")) || 5000;
   const credit = urlParams.get("credit") || "good";
   const procedure = urlParams.get("procedure") || "general_medical";
+  // "Not sure" is treated as fair credit, so we don't promise approvals we can't back up.
+  const creditRank = CREDIT_RANK[credit] ?? CREDIT_RANK.fair;
 
   const [filters, setFilters] = useState({
     sortBy: "match",
-    minMatchScore: 0,
+    lowCreditOnly: false,
     promoOnly: false,
   });
 
@@ -323,7 +334,7 @@ export default function Marketplace() {
     procedure,
     credit,
     amount_bucket: amountBucket(amount),
-    personalized: urlParams.has("credit") || urlParams.has("procedure"),
+    personalized,
   };
 
   // Funnel step: offers shown.
@@ -337,11 +348,7 @@ export default function Marketplace() {
     let score = option.matchScore;
     
     // Adjust based on credit score
-    const creditOrder = ["poor", "fair", "good", "excellent", "unknown"];
-    const userCreditIndex = creditOrder.indexOf(credit);
-    const minCreditIndex = creditOrder.indexOf(option.minCredit);
-    
-    if (userCreditIndex >= minCreditIndex) {
+    if (creditRank >= (CREDIT_RANK[option.minCredit] ?? 0)) {
       score += 5;
     } else {
       score -= 15;
@@ -371,11 +378,16 @@ export default function Marketplace() {
     let options = financeOptions.map(opt => ({
       ...opt,
       matchScore: calculateMatchScore(opt),
+      // null when we don't know the visitor's credit yet
+      creditFit: personalized ? creditRank >= (CREDIT_RANK[opt.minCredit] ?? 0) : null,
+      lowCreditOk: opt.minCredit === "poor",
+      deferredInterest: DEFERRED_INTEREST.has(opt.id),
+      viaProvider: VIA_PROVIDER.has(opt.id),
     }));
 
     // Apply filters
-    if (filters.minMatchScore > 0) {
-      options = options.filter(opt => opt.matchScore >= filters.minMatchScore);
+    if (filters.lowCreditOnly) {
+      options = options.filter(opt => opt.lowCreditOk);
     }
 
     if (filters.promoOnly) {
@@ -386,9 +398,6 @@ export default function Marketplace() {
     switch (filters.sortBy) {
       case "apr":
         options.sort((a, b) => parseFloat(a.aprRange) - parseFloat(b.aprRange));
-        break;
-      case "rating":
-        options.sort((a, b) => b.rating - a.rating);
         break;
       case "amount":
         options.sort((a, b) => {
@@ -410,11 +419,14 @@ export default function Marketplace() {
         });
         break;
       default:
-        options.sort((a, b) => b.matchScore - a.matchScore);
+        // Lenders that fit the visitor's credit first, then by score.
+        options.sort((a, b) => (Number(b.creditFit) - Number(a.creditFit)) || (b.matchScore - a.matchScore));
     }
 
     return options;
-  }, [filters, credit, procedure, amount]);
+  }, [filters, credit, procedure, amount, personalized]);
+
+  const fitCount = processedOptions.filter(o => o.creditFit).length;
 
   const toggleCompare = (option) => {
     if (!compareList.find(o => o.id === option.id)) {
@@ -439,7 +451,7 @@ export default function Marketplace() {
   const resetFilters = () => {
     setFilters({
       sortBy: "match",
-      minMatchScore: 0,
+      lowCreditOnly: false,
       promoOnly: false,
     });
   };
@@ -481,7 +493,7 @@ export default function Marketplace() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 py-8">
         {/* Soft Gate Banner */}
-        {!isOnboarded && !dismissBanner && (
+        {!isOnboarded && !personalized && !dismissBanner && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -490,10 +502,10 @@ export default function Marketplace() {
           >
             <div className="flex items-center gap-3">
               <span className="text-sm font-medium text-foreground">
-                💡 Personalize your results — takes 2 minutes
+                See which of these fit your credit — 3 quick questions, no credit check
               </span>
-              <Link to={createPageUrl("Onboarding")} className="text-sm font-semibold text-primary hover:underline">
-                Tell us more
+              <Link to={createPageUrl("Onboarding")} className="text-sm font-semibold text-primary hover:underline whitespace-nowrap">
+                Start →
               </Link>
             </div>
             <button
@@ -515,24 +527,41 @@ export default function Marketplace() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h1 className="text-2xl sm:text-3xl font-normal text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
-                Your Personalized Options
+                {personalized ? "Your Payment Options" : "All Payment Options"}
               </h1>
-              <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary" className="font-medium">
-                  ${amount.toLocaleString()} needed
-                </Badge>
-                <Badge variant="secondary" className="font-medium capitalize">
-                  {credit} credit
-                </Badge>
-                <Badge variant="secondary" className="font-medium capitalize">
-                  {procedure.replace("_", " ")}
-                </Badge>
-              </div>
+              {personalized ? (
+                <div className="flex flex-wrap gap-2">
+                  <Badge variant="secondary" className="font-medium">
+                    ${amount.toLocaleString()} needed
+                  </Badge>
+                  <Badge variant="secondary" className="font-medium">
+                    {CREDIT_LABEL[credit] || "Credit not sure"}
+                  </Badge>
+                  <Badge variant="secondary" className="font-medium">
+                    {PROCEDURE_LABEL[procedure] || procedure.replace("_", " ")}
+                  </Badge>
+                  <Link to={createPageUrl("Onboarding")} className="text-xs text-primary hover:underline self-center ml-1">Change</Link>
+                </div>
+              ) : (
+                <p className="text-sm text-muted-foreground max-w-xl">
+                  Monthly payments below are estimated for a ${amount.toLocaleString()} balance over 24 months.{" "}
+                  <Link to={createPageUrl("Onboarding")} className="text-primary hover:underline">Enter your amount and credit</Link> to see which options fit you.
+                </p>
+              )}
             </div>
             <div className="text-right">
-              <p className="text-sm text-muted-foreground">Found</p>
-              <p className="text-3xl font-bold text-primary">{processedOptions.length}</p>
-              <p className="text-sm text-muted-foreground">matching options</p>
+              {personalized ? (
+                <>
+                  <p className="text-3xl font-bold text-primary">{fitCount}</p>
+                  <p className="text-sm text-muted-foreground">{fitCount === 1 ? "option fits" : "options fit"} your credit</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">of {processedOptions.length} shown</p>
+                </>
+              ) : (
+                <>
+                  <p className="text-3xl font-bold text-primary">{processedOptions.length}</p>
+                  <p className="text-sm text-muted-foreground">options</p>
+                </>
+              )}
             </div>
           </div>
         </motion.div>
@@ -556,18 +585,8 @@ export default function Marketplace() {
             <div className="flex items-center gap-4">
               <div className="flex -space-x-2">
                 {compareList.map((opt) => (
-                  <div 
-                    key={opt.id}
-                    className="w-10 h-10 rounded-full bg-primary/10 border-2 border-background flex items-center justify-center"
-                  >
-                    <img 
-                      src={opt.logo} 
-                      alt={opt.name}
-                      className="w-6 h-6 object-contain"
-                      onError={(e) => {
-                        e.target.src = `https://ui-avatars.com/api/?name=${opt.name}&background=0ea5e9&color=fff&size=24`;
-                      }}
-                    />
+                  <div key={opt.id} className="rounded-xl border-2 border-background">
+                    <LenderLogo option={opt} size="sm" />
                   </div>
                 ))}
               </div>
@@ -595,6 +614,7 @@ export default function Marketplace() {
               isComparing={compareList.some(o => o.id === option.id)}
               funnelContext={funnelContext}
               hideMatchScore={false}
+              amount={amount}
             />
           ))}
         </div>

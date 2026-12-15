@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Menu, X, LayoutGrid, Home, Info, Lock, Settings, ChevronDown, ChevronUp, Mail, BookOpen, Calculator, FileSearch } from "lucide-react";
+import { Menu, X, LayoutGrid, Home, Info, Lock, Settings, ChevronDown, ChevronUp, Mail, BookOpen, Calculator, FileSearch, HandHeart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const marketplaceNavItems = [
   { label: "Home", page: "Home", icon: Home },
+  { label: "Help With a Bill", page: "cant-afford-medical-bill", icon: HandHeart },
   { label: "Marketplace", page: "Marketplace", icon: LayoutGrid },
   { label: "Blog", page: "Blog", icon: BookOpen },
   { label: "About Us", page: "About", icon: Info },
@@ -17,6 +18,7 @@ const marketplaceNavItems = [
 
 const defaultNavItems = [
   { label: "Home", page: "Home", icon: Home },
+  { label: "Help With a Bill", page: "cant-afford-medical-bill", icon: HandHeart },
   { label: "Marketplace", page: "Marketplace", icon: LayoutGrid },
   { label: "Blog", page: "Blog", icon: BookOpen },
   { label: "About Us", page: "About", icon: Info },
@@ -26,7 +28,16 @@ const defaultNavItems = [
   { label: "Get Started", page: "Onboarding", icon: Settings },
 ];
 
+// Shown inline in the header on larger screens; everything stays in the menu too.
+const desktopLinks = [
+  { label: "Help With a Bill", page: "cant-afford-medical-bill" },
+  { label: "Explain My Bill", page: "ExplainMyBill" },
+  { label: "Compare Options", page: "Marketplace" },
+  { label: "Guides", page: "Blog" },
+];
+
 const procedureLinks = [
+  { label: "Hospital & ER Bills", page: "emergency-medical-financing" },
   { label: "Dental Financing", page: "dental-financing" },
   { label: "Cosmetic Surgery", page: "cosmetic-financing" },
   { label: "Plastic Surgery", page: "plastic-surgery-financing" },
@@ -50,15 +61,34 @@ export default function NavMenu({ isMarketplace = false }) {
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const navItems = isMarketplace ? marketplaceNavItems : defaultNavItems;
 
+  const currentPath = typeof window !== "undefined" ? window.location.pathname.toLowerCase() : "";
+
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        className="p-2 rounded-md hover:bg-secondary transition-colors"
-        aria-label="Open menu"
-      >
-        <Menu className="w-5 h-5 text-foreground" />
-      </button>
+      <div className="flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1 mr-2" aria-label="Main">
+          {desktopLinks.map(({ label, page }) => {
+            const href = createPageUrl(page);
+            const active = currentPath === href.toLowerCase();
+            return (
+              <Link
+                key={page}
+                to={href}
+                className={`px-3 py-2 rounded-md text-sm transition-colors ${active ? "text-primary font-semibold" : "text-foreground hover:text-primary hover:bg-secondary"}`}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+        <button
+          onClick={() => setOpen(true)}
+          className="p-2 rounded-md hover:bg-secondary transition-colors"
+          aria-label="Open menu"
+        >
+          <Menu className="w-5 h-5 text-foreground" />
+        </button>
+      </div>
 
       <AnimatePresence>
         {open && (

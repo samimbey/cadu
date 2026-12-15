@@ -5,6 +5,7 @@ import { ExternalLink, X, Check, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { base44 } from "@/api/base44Client";
 import { track } from "@/lib/track";
+import { LenderLogo } from "@/components/marketplace/FinanceCard";
 
 export default function ComparisonModal({ isOpen, onClose, options, funnelContext = {} }) {
   if (options.length === 0) return null;
@@ -36,21 +37,8 @@ export default function ComparisonModal({ isOpen, onClose, options, funnelContex
                 {options.map((option) => (
                   <th key={option.id} className="text-center py-4 px-2 min-w-[180px]">
                     <div className="flex flex-col items-center gap-2">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 flex items-center justify-center p-2">
-                        <img 
-                          src={option.logo} 
-                          alt={option.name}
-                          className="w-full h-full object-contain"
-                          onError={(e) => {
-                            e.target.src = `https://ui-avatars.com/api/?name=${option.name}&background=0ea5e9&color=fff&size=48`;
-                          }}
-                        />
-                      </div>
+                      <LenderLogo option={option} />
                       <span className="font-bold text-foreground">{option.name}</span>
-                      <div className="flex items-center gap-1">
-                        <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                        <span className="text-sm text-muted-foreground">{option.rating}</span>
-                      </div>
                     </div>
                   </th>
                 ))}
@@ -58,32 +46,18 @@ export default function ComparisonModal({ isOpen, onClose, options, funnelContex
             </thead>
             <tbody>
               <tr className="border-b bg-muted/30">
-                <td className="py-4 px-2 text-sm font-medium">Match Score</td>
+                <td className="py-4 px-2 text-sm font-medium">Credit fit</td>
                 {options.map((option) => (
                   <td key={option.id} className="text-center py-4 px-2">
-                    <Badge className={cn(
-                      "font-bold",
-                      option.matchScore >= 90 ? "bg-emerald-100 text-emerald-700" :
-                      option.matchScore >= 75 ? "bg-blue-100 text-blue-700" :
-                      "bg-amber-100 text-amber-700"
-                    )}>
-                      {option.matchScore}%
-                    </Badge>
-                  </td>
-                ))}
-              </tr>
-              <tr className="border-b bg-muted/30">
-                <td className="py-4 px-2 text-sm font-medium">User Reviews</td>
-                {options.map((option) => (
-                  <td key={option.id} className="text-center py-4 px-2">
-                    <div className="flex flex-col items-center gap-1">
-                      <div className="flex items-center gap-1">
-                        {[1,2,3,4,5].map(i => (
-                          <Star key={i} className={cn("w-3.5 h-3.5", i <= Math.round(option.rating) ? "text-amber-400 fill-amber-400" : "text-muted-foreground")} />
-                        ))}
-                      </div>
-                      <span className="text-xs text-muted-foreground">{option.rating} · {option.reviews.toLocaleString()} reviews</span>
-                    </div>
+                    {option.creditFit === true ? (
+                      <Badge className="font-semibold bg-emerald-100 text-emerald-700">Fits your credit</Badge>
+                    ) : option.creditFit === false ? (
+                      <Badge className="font-semibold bg-amber-100 text-amber-800">Harder to qualify</Badge>
+                    ) : option.lowCreditOk ? (
+                      <Badge className="font-semibold bg-emerald-100 text-emerald-700">Low or no credit OK</Badge>
+                    ) : (
+                      <span className="text-sm text-muted-foreground">Depends on lender</span>
+                    )}
                   </td>
                 ))}
               </tr>

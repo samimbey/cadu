@@ -16,7 +16,7 @@ import DetailsStep from "@/components/onboarding/DetailsStep";
 
 const trustPoints = [
   { icon: Shield, text: "256-bit SSL encryption" },
-  { icon: DollarSign, text: "No impact on credit score" },
+  { icon: DollarSign, text: "Browsing on Cadu won't affect your credit" },
   { icon: Users, text: "250,000+ provider network" },
   { icon: Star, text: "Top lenders compared for you" },
 ];
@@ -60,26 +60,28 @@ export default function Onboarding() {
 
   const handleComplete = async () => {
     setIsLoading(true);
+    const resultsUrl =
+      createPageUrl("Marketplace") +
+      `?amount=${formData.desired_amount}&credit=${formData.credit_score_range}&procedure=${formData.procedure_type}`;
+    const email = (formData.email || "").trim();
     try {
-      await base44.entities.UserProfile.create({
-        ...formData,
-        onboarding_completed: true,
-        saved_options: [],
-      });
+      const profile = { ...formData, onboarding_completed: true, saved_options: [] };
+      if (email) profile.email = email; else delete profile.email;
+      await base44.entities.UserProfile.create(profile);
       track("onboarding_step_completed", { step: 4, step_name: STEP_NAMES[4] });
       track("onboarding_completed", {
         procedure: formData.procedure_type || null,
         credit: formData.credit_score_range || null,
         amount_bucket: amountBucket(formData.desired_amount),
         employment: formData.employment_status || null,
+        email_provided: Boolean(email),
       });
-      navigate(
-        createPageUrl("Marketplace") +
-          `?amount=${formData.desired_amount}&credit=${formData.credit_score_range}&procedure=${formData.procedure_type}`
-      );
+      navigate(resultsUrl);
     } catch (error) {
       console.error("Error saving profile:", error);
       track("onboarding_error", { step: 4 });
+      // Don't strand the visitor if saving fails — still show their options.
+      navigate(resultsUrl);
     } finally {
       setIsLoading(false);
     }
@@ -126,9 +128,15 @@ export default function Onboarding() {
         </div>
 
         <div className="relative z-10">
-          <span className="text-3xl font-light tracking-tight text-white" style={{ fontFamily: "Georgia, serif" }}>
+          <Link
+            to={createPageUrl("Home")}
+            onClick={() => track("onboarding_exit_home", { step: currentStep })}
+            className="text-3xl font-light tracking-tight text-white hover:opacity-80 transition-opacity"
+            style={{ fontFamily: "Georgia, serif" }}
+            aria-label="Cadu home"
+          >
             cadu
-          </span>
+          </Link>
         </div>
 
         <div className="relative z-10">
@@ -166,7 +174,7 @@ export default function Onboarding() {
       <div className="flex-1 flex flex-col min-h-screen bg-white">
         {/* Mobile header */}
         <header className="lg:hidden py-6 px-4 flex justify-center">
-          <Link to={createPageUrl("Home")} className="text-2xl font-light tracking-tight text-primary hover:opacity-70 transition-opacity" style={{ fontFamily: "Georgia, serif" }}>
+          <Link to={createPageUrl("Home")} onClick={() => track("onboarding_exit_home", { step: currentStep })} className="text-2xl font-light tracking-tight text-primary hover:opacity-70 transition-opacity" style={{ fontFamily: "Georgia, serif" }}>
             cadu
           </Link>
         </header>
@@ -200,7 +208,7 @@ export default function Onboarding() {
             </div>
             <div className="flex items-center gap-1">
               <DollarSign className="w-4 h-4" />
-              <span>No Impact on Credit</span>
+              <span>No credit check</span>
             </div>
           </div>
         </footer>

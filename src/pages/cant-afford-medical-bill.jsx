@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight, CheckCircle, ChevronDown, ChevronUp, FileSearch, HandHeart, Wallet } from "lucide-react";
+import { track } from "@/lib/track";
 import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet-async";
 import NavMenu from "@/components/marketplace/NavMenu";
@@ -69,14 +70,45 @@ export default function CantAffordMedicalBill() {
           <p className="text-muted-foreground leading-relaxed mb-4">
             Receiving a medical bill you cannot afford is stressful, but you are not alone. Medical expenses are one of the leading causes of financial hardship in the United States. Whether the bill is from a hospital stay, a procedure, or ongoing treatment, there are options that may help.
           </p>
-          <p className="text-muted-foreground leading-relaxed mb-10">
-            This page outlines practical steps you can take when you cannot pay a medical bill in full, from negotiating with the provider to exploring financing options.
+          <p className="text-muted-foreground leading-relaxed mb-8">
+            Before you borrow anything, try to make the bill smaller. Many people qualify for help that can cut a hospital bill a lot, sometimes to zero.
           </p>
-          <Link to={createPageUrl("Onboarding")}>
-            <Button className="px-8 py-5 text-base">
-              Explore Financing Options <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </Link>
+
+          <div className="rounded-2xl border border-border bg-secondary/50 p-5 sm:p-6">
+            <p className="text-sm font-semibold text-foreground mb-4">Your 3-step plan</p>
+            <ol className="space-y-3">
+              <li>
+                <Link to="/ExplainMyBill" onClick={() => track("bill_plan_clicked", { step: 1 })} className="group flex items-start gap-3 rounded-xl bg-white border border-border p-4 hover:border-primary transition-colors">
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground text-sm font-semibold flex items-center justify-center">1</span>
+                  <span className="flex-1">
+                    <span className="flex items-center gap-2 font-semibold text-foreground"><FileSearch className="w-4 h-4 text-primary" /> Check your bill for errors</span>
+                    <span className="block text-sm text-muted-foreground mt-0.5">Upload a photo and get a free, plain-English explanation of each charge.</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-primary mt-1.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </li>
+              <li>
+                <a href="#financial-assistance" onClick={() => track("bill_plan_clicked", { step: 2 })} className="group flex items-start gap-3 rounded-xl bg-white border border-border p-4 hover:border-primary transition-colors">
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground text-sm font-semibold flex items-center justify-center">2</span>
+                  <span className="flex-1">
+                    <span className="flex items-center gap-2 font-semibold text-foreground"><HandHeart className="w-4 h-4 text-primary" /> Ask for financial assistance</span>
+                    <span className="block text-sm text-muted-foreground mt-0.5">Hospital “charity care” can reduce or erase the bill if your income qualifies.</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-primary mt-1.5 group-hover:translate-x-0.5 transition-transform" />
+                </a>
+              </li>
+              <li>
+                <Link to={createPageUrl("Onboarding")} onClick={() => track("bill_plan_clicked", { step: 3 })} className="group flex items-start gap-3 rounded-xl bg-white border border-border p-4 hover:border-primary transition-colors">
+                  <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary text-primary-foreground text-sm font-semibold flex items-center justify-center">3</span>
+                  <span className="flex-1">
+                    <span className="flex items-center gap-2 font-semibold text-foreground"><Wallet className="w-4 h-4 text-primary" /> Then compare payment options</span>
+                    <span className="block text-sm text-muted-foreground mt-0.5">See plans that work with low or no credit, with estimated monthly payments.</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-primary mt-1.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </li>
+            </ol>
+          </div>
         </motion.div>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="mt-16 pt-12 border-t border-border">
@@ -111,7 +143,7 @@ export default function CantAffordMedicalBill() {
           <p className="text-muted-foreground leading-relaxed">If you find an error, contact the provider's billing department and request a corrected bill. Not sure what a charge means? <Link to="/ExplainMyBill" className="text-primary underline underline-offset-2">Upload your bill for a free line-by-line explanation</Link>.</p>
         </motion.section>
 
-        <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mt-12 pt-12 border-t border-border">
+        <motion.section id="financial-assistance" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mt-12 pt-12 border-t border-border scroll-mt-6">
           <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Step 3: Ask About Financial Assistance</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             Many hospitals and healthcare systems offer financial assistance programs, sometimes called charity care. These programs may reduce or eliminate the bill for patients who qualify based on income.
@@ -122,6 +154,7 @@ export default function CantAffordMedicalBill() {
               "Request an application and eligibility guidelines",
               "Nonprofit hospitals are generally required to have these programs",
               "Some states have additional protections for low-income patients",
+              "You can usually apply even after you get the bill — and even if it's already in collections, ask anyway",
             ].map(item => (
               <li key={item} className="flex items-start gap-3">
                 <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
@@ -192,10 +225,10 @@ export default function CantAffordMedicalBill() {
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-16 pt-12 border-t border-border">
           <div className="bg-secondary rounded-2xl p-10 text-center">
-            <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>Explore Your Financing Options</h2>
-            <p className="text-muted-foreground mb-8 max-w-md mx-auto">Compare lenders and payment plans that may help you manage your medical bill.</p>
+            <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>Tried the steps above and still need help paying?</h2>
+            <p className="text-muted-foreground mb-8 max-w-md mx-auto">Compare payment plans and lenders — including options that work with low or no credit. Browsing on Cadu won't affect your credit.</p>
             <Link to={createPageUrl("Onboarding")}>
-              <Button className="px-10 py-5 text-base">Check Available Options <ArrowRight className="w-4 h-4 ml-2" /></Button>
+              <Button className="px-10 py-5 text-base">Compare Payment Options <ArrowRight className="w-4 h-4 ml-2" /></Button>
             </Link>
           </div>
         </motion.section>
