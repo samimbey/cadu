@@ -97,7 +97,7 @@ Be concise and use simple language a non-expert can understand.`,
           <FileImage className="w-10 h-10 mx-auto text-muted-foreground/40" />
           <div>
             <p className="font-medium text-foreground mb-1">Upload your medical bill</p>
-            <p className="text-xs text-muted-foreground">JPG, PNG, or PDF image</p>
+            <p className="text-xs text-muted-foreground">A clear photo or screenshot (JPG or PNG)</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Button variant="outline" onClick={() => fileInputRef.current?.click()}>
@@ -253,7 +253,7 @@ Be concise and use simple language a non-expert can understand.`,
               <Sparkles className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-sm text-foreground">Need help covering this bill?</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Compare healthcare financing options matched to your profile — no credit impact.</p>
+                <p className="text-xs text-muted-foreground mt-0.5">Compare healthcare financing options matched to your profile. Browsing on Cadu doesn't involve a credit check.</p>
               </div>
             </div>
             <Link to={createPageUrl("Onboarding")} className="flex-shrink-0">
