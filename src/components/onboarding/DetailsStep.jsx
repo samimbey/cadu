@@ -21,7 +21,9 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
   };
 
   const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  const canComplete = data.employment_status && isValidEmail(data.email || "");
+  const emailValue = (data.email || "").trim();
+  const emailOk = emailValue === "" || isValidEmail(emailValue);
+  const canComplete = data.employment_status && emailOk;
 
   return (
     <motion.div
@@ -65,7 +67,7 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
         <div className="space-y-3">
           <Label className="text-base font-medium flex items-center gap-2">
             <Mail className="w-4 h-4 text-primary" />
-            Email Address
+            Email Address <span className="text-sm font-normal text-muted-foreground">(optional)</span>
           </Label>
           <Input
             type="email"
@@ -74,6 +76,13 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
             placeholder="your@email.com"
             className="h-14 text-base rounded-xl"
           />
+          {!emailOk ? (
+            <p className="text-xs text-destructive">That email doesn't look right — fix it or leave it blank.</p>
+          ) : (
+            <p className="text-xs text-muted-foreground">
+              Leave it blank and you'll still see all your options.
+            </p>
+          )}
         </div>
 
         <div className="space-y-3">
@@ -99,8 +108,8 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
 
       <div className="bg-gradient-to-br from-secondary/10 to-primary/10 rounded-xl p-4 border border-secondary/20">
         <p className="text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground">🔒 Your information is secure.</span>{" "}
-          If you submit your information, it may be shared with independent third-party financial service providers who may contact you regarding financing options. Cadu is not a lender and does not make credit decisions.
+          <span className="font-semibold text-foreground">How we use your info.</span>{" "}
+          Your answers help us sort your options. If you add your email, Cadu may share your information with independent financial service providers who may contact you about financing. Leave your email blank if you don't want to be contacted. Cadu is not a lender and does not make credit decisions.
         </p>
       </div>
 
@@ -138,7 +147,7 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
       </div>
 
       <p className="text-xs text-muted-foreground leading-relaxed">
-        By clicking "See My Financing Options," you agree that Cadu may share the information you provided with independent third-party financial service providers who may contact you regarding financing options. Cadu is not a lender and does not make credit decisions. Cadu may receive compensation from providers. Consent is not required to obtain credit or any other product or service.
+        If you provide your email, by clicking "See My Financing Options" you agree that Cadu may share the information you provided with independent third-party financial service providers who may contact you regarding financing options. Cadu is not a lender and does not make credit decisions. Cadu may receive compensation from providers. Consent is not required to obtain credit or any other product or service.
       </p>
     </motion.div>
   );
