@@ -60,17 +60,17 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <main className="flex-1 flex items-center px-8">
-        <div className="max-w-5xl mx-auto w-full py-24">
+      <main className="flex-1 flex items-center px-6 sm:px-8">
+        <div className="max-w-5xl mx-auto w-full py-8 sm:py-24">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             <div className="max-w-2xl">
               <h1
-                className="text-5xl sm:text-6xl font-normal text-foreground mb-6 leading-tight"
+                className="text-4xl sm:text-6xl font-normal text-foreground mb-4 sm:mb-6 leading-tight"
                 style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
               >
                 Find Better Ways to Pay for Care
               </h1>
-              <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-md">
+              <p className="text-base sm:text-lg text-muted-foreground mb-6 sm:mb-8 leading-relaxed max-w-md">
                 Whether you already have a bill or you're planning care, Cadu helps you find a way to pay — free, and without checking your credit.
               </p>
 

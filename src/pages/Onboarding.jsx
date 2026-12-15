@@ -171,9 +171,9 @@ export default function Onboarding() {
       </div>
 
       {/* Right Panel — form */}
-      <div className="flex-1 flex flex-col min-h-screen bg-white">
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen bg-white">
         {/* Mobile header */}
-        <header className="lg:hidden py-6 px-4 flex justify-center">
+        <header className="lg:hidden py-4 px-4 flex justify-center">
           <Link to={createPageUrl("Home")} onClick={() => track("onboarding_exit_home", { step: currentStep })} className="text-2xl font-light tracking-tight text-primary hover:opacity-70 transition-opacity" style={{ fontFamily: "Georgia, serif" }}>
             cadu
           </Link>
@@ -182,7 +182,7 @@ export default function Onboarding() {
         {/* Desktop top spacing */}
         <div className="hidden lg:block h-12" />
 
-        <main className="flex-1 px-4 lg:px-12 pb-24 lg:pb-12 flex flex-col justify-center">
+        <main className="flex-1 px-4 lg:px-12 pb-6 lg:pb-12 flex flex-col justify-center">
           <div className="max-w-lg w-full mx-auto lg:mx-0">
             <ProgressSteps currentStep={currentStep} />
 
@@ -200,15 +200,15 @@ export default function Onboarding() {
         </main>
 
         {/* Trust Badges — mobile only */}
-        <footer className="lg:hidden fixed bottom-0 left-0 right-0 bg-gradient-to-t from-background to-transparent pt-8 pb-4 px-4">
-          <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground">
+        <footer className="lg:hidden pb-6 px-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
             <div className="flex items-center gap-1">
               <Shield className="w-4 h-4" />
               <span>256-bit SSL</span>
             </div>
             <div className="flex items-center gap-1">
               <DollarSign className="w-4 h-4" />
-              <span>No credit check</span>
+              <span>Browsing on Cadu won't affect your credit</span>
             </div>
           </div>
         </footer>

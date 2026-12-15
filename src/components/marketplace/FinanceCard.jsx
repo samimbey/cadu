@@ -210,7 +210,7 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
               size="sm" 
               onClick={() => onCompare(option)}
               className={cn(
-                "flex-1",
+                "flex-1 h-11 sm:h-8 text-sm sm:text-xs",
                 isComparing && "bg-primary/10 border-primary"
               )}
             >
@@ -231,7 +231,7 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
                 base44.entities.Click.create({ lender_name: option.name, lender_id: option.id, apply_url: option.applyUrl });
                 window.open(option.applyUrl, '_blank');
               }}
-              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
+              className="flex-1 h-11 sm:h-8 text-sm sm:text-xs bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {ctaLabelFor(option.id)}
               <ExternalLink className="w-4 h-4 ml-1" />

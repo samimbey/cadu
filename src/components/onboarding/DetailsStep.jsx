@@ -71,6 +71,8 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
           </Label>
           <Input
             type="email"
+            inputMode="email"
+            autoComplete="email"
             value={data.email || ""}
             onChange={(e) => onChange({ email: e.target.value })}
             placeholder="your@email.com"
@@ -94,6 +96,8 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
             <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
               type="text"
+              inputMode="numeric"
+              autoComplete="off"
               value={data.annual_income ? data.annual_income.toLocaleString() : ""}
               onChange={handleIncomeChange}
               placeholder="Enter your annual income"
@@ -117,7 +121,7 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
         <Button 
           variant="outline"
           onClick={onBack} 
-          className="flex-1 py-6 text-lg font-semibold rounded-xl"
+          className="flex-none sm:flex-1 px-4 py-6 text-base sm:text-lg font-semibold rounded-xl"
           disabled={isLoading}
         >
           <ArrowLeft className="mr-2 w-5 h-5" />
@@ -126,7 +130,7 @@ export default function DetailsStep({ data, onComplete, onBack, onChange, isLoad
         <Button 
           onClick={onComplete} 
           disabled={!canComplete || isLoading}
-          className={`flex-1 py-6 text-lg font-semibold rounded-xl transition-all ${
+          className={`flex-1 min-w-0 h-auto min-h-[3.5rem] py-3 whitespace-normal leading-tight text-base sm:text-lg font-semibold rounded-xl transition-all ${
             canComplete 
               ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40" 
               : "bg-secondary hover:bg-secondary/90 text-secondary-foreground shadow-lg shadow-secondary/20 hover:shadow-xl hover:shadow-secondary/30"

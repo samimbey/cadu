@@ -194,6 +194,13 @@ export default function ExplainMyBillPage() {
           Below the tool, you'll find a step-by-step guide to spotting billing errors, asking for financial assistance and
           negotiating the balance before you pay.
         </p>
+        <a
+          href="#bill-tool"
+          onClick={(e) => { e.preventDefault(); document.getElementById("bill-tool")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+          className="md:hidden flex items-center justify-center gap-2 w-full h-12 mb-6 rounded-xl bg-primary text-primary-foreground font-medium"
+        >
+          Upload your bill now <ArrowRight className="w-4 h-4" />
+        </a>
         <div className="flex gap-3 p-4 mb-10 rounded-xl border border-border bg-secondary text-sm text-muted-foreground">
           <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-primary" />
           <p>
@@ -203,7 +210,7 @@ export default function ExplainMyBillPage() {
           </p>
         </div>
 
-        <div className="border border-border rounded-2xl p-6 md:p-8 bg-white shadow-sm">
+        <div id="bill-tool" className="scroll-mt-4 border border-border rounded-2xl p-4 sm:p-6 md:p-8 bg-white shadow-sm">
           <ExplainMyBill />
         </div>
 
