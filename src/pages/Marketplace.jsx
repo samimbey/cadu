@@ -493,26 +493,26 @@ export default function Marketplace() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-8">
+      <main className="max-w-7xl mx-auto px-4 py-4 sm:py-8">
         {/* Soft Gate Banner */}
         {!isOnboarded && !personalized && !dismissBanner && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="bg-primary/10 border border-primary/20 rounded-xl p-4 mb-6 flex items-center justify-between"
+            className="bg-primary/10 border border-primary/20 rounded-xl p-4 mb-4 sm:mb-6 flex items-start sm:items-center justify-between gap-2"
           >
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
               <span className="text-sm font-medium text-foreground">
-                See which of these fit your credit — 3 quick questions, no credit check
+                See which of these fit your credit in 3 quick questions. Browsing on Cadu won't affect your credit.
               </span>
-              <Link to={createPageUrl("Onboarding")} className="text-sm font-semibold text-primary hover:underline whitespace-nowrap">
+              <Link to={createPageUrl("Onboarding")} className="inline-flex items-center min-h-[44px] sm:min-h-0 text-sm font-semibold text-primary hover:underline whitespace-nowrap">
                 Start →
               </Link>
             </div>
             <button
               onClick={() => setDismissBanner(true)}
-              className="p-1 hover:bg-primary/10 rounded-lg transition-colors"
+              className="p-2 -m-1 hover:bg-primary/10 rounded-lg transition-colors"
               aria-label="Dismiss"
             >
               <X className="w-4 h-4 text-muted-foreground" />
@@ -524,7 +524,7 @@ export default function Marketplace() {
         <motion.div 
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-secondary rounded-xl p-6 mb-8 border border-border"
+          className="bg-secondary rounded-xl p-4 sm:p-6 mb-4 sm:mb-8 border border-border"
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -582,7 +582,7 @@ export default function Marketplace() {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-auto bg-card border shadow-lg rounded-xl p-4 z-40"
+            className="fixed bottom-20 left-4 right-4 md:bottom-4 md:left-auto md:right-4 md:w-auto bg-card border shadow-lg rounded-xl p-3 sm:p-4 z-40"
           >
             <div className="flex items-center gap-4">
               <div className="flex -space-x-2">
@@ -650,7 +650,7 @@ export default function Marketplace() {
       {/* Advisor FAB — visible to all users */}
       <button
         onClick={() => { track("advisor_opened", { procedure }); setShowAdvisor(true); }}
-        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-[199] flex items-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-full shadow-lg hover:bg-primary/90 transition-all"
+        className={`fixed right-4 md:right-6 z-[199] ${compareList.length > 0 ? "bottom-40 md:bottom-28" : "bottom-20 md:bottom-6"} flex items-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-full shadow-lg hover:bg-primary/90 transition-all`}
       >
         <Sparkles className="w-4 h-4" />
         <span className="text-sm font-medium">Ask Advisor</span>

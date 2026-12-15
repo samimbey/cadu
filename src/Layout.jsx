@@ -10,6 +10,8 @@ import { setCurrentPath, track, getVisitSource } from "@/lib/track";
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
+  // Onboarding is a focused form: no bottom tab bar covering its Back/Continue buttons.
+  const hideMobileNav = location.pathname.toLowerCase().startsWith("/onboarding");
 
   // Keep track of the current and previous page for funnel attribution.
   useEffect(() => {
@@ -64,7 +66,7 @@ export default function Layout({ children, currentPageName }) {
           paddingBottom: "env(safe-area-inset-bottom)",
         }}
       >
-        <div className="flex-1 pb-16 md:pb-0">
+        <div className={`flex-1 ${hideMobileNav ? "" : "pb-16 md:pb-0"}`}>
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
@@ -78,7 +80,7 @@ export default function Layout({ children, currentPageName }) {
           </AnimatePresence>
         </div>
         <Footer />
-        <MobileNav />
+        {!hideMobileNav && <MobileNav />}
       </div>
     </HelmetProvider>
   );

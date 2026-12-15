@@ -224,11 +224,11 @@ export default function CantAffordMedicalBill() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-16 pt-12 border-t border-border">
-          <div className="bg-secondary rounded-2xl p-10 text-center">
+          <div className="bg-secondary rounded-2xl p-6 sm:p-10 text-center">
             <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>Tried the steps above and still need help paying?</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">Compare payment plans and lenders — including options that work with low or no credit. Browsing on Cadu won't affect your credit.</p>
             <Link to={createPageUrl("Onboarding")}>
-              <Button className="px-10 py-5 text-base">Compare Payment Options <ArrowRight className="w-4 h-4 ml-2" /></Button>
+              <Button className="w-full sm:w-auto h-12 px-6 sm:px-10 py-5 text-base">Compare Payment Options <ArrowRight className="w-4 h-4 ml-2" /></Button>
             </Link>
           </div>
         </motion.section>

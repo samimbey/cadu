@@ -30,7 +30,7 @@ export default function AmountStep({ data, onNext, onChange }) {
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
-      className="space-y-8"
+      className="space-y-6 sm:space-y-8"
     >
       <div className="text-center space-y-2">
         <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
@@ -41,12 +41,15 @@ export default function AmountStep({ data, onNext, onChange }) {
         </p>
       </div>
 
-      <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-2xl p-6 sm:p-8">
+      <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-2xl p-4 sm:p-8">
         <div className="flex items-center justify-center mb-6">
           <div className="relative">
             <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-primary" />
             <Input
               type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              aria-label="Amount to finance"
               value={amount.toLocaleString()}
               onChange={handleInputChange}
               className="text-3xl sm:text-4xl font-bold text-center pl-12 pr-4 py-6 h-auto bg-background border-2 border-primary/20 focus:border-primary rounded-xl w-full max-w-xs"
@@ -76,9 +79,8 @@ export default function AmountStep({ data, onNext, onChange }) {
               <Button
                 key={preset}
                 variant={amount === preset ? "default" : "outline"}
-                size="sm"
                 onClick={() => handlePresetClick(preset)}
-                className="font-medium"
+                className="h-11 font-medium"
               >
                 ${preset.toLocaleString()}
               </Button>
