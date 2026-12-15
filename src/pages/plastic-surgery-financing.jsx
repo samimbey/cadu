@@ -29,7 +29,7 @@ const faqs = [
 const benefits = [
   { icon: DollarSign, title: "Up to $65,000", desc: "High-limit financing for major procedures" },
   { icon: Clock, title: "Instant decisions", desc: "Get approved in minutes" },
-  { icon: Shield, title: "Soft check only", desc: "No impact on your credit score" },
+  { icon: Shield, title: "No credit check to compare", desc: "Cadu doesn't check your credit — each lender sets its own application process" },
   { icon: Star, title: "Top lenders", desc: "CareCredit, Alphaeon, Cherry & more" },
 ];
 
