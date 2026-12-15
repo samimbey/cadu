@@ -22,14 +22,14 @@ const faqs = [
   },
   {
     q: "Will applying affect my credit score?",
-    a: "Comparing options on Cadu uses a soft credit check — no impact on your score. Hard inquiries only happen when you formally apply directly with a lender.",
+    a: "Browsing and comparing options on Cadu doesn't involve a credit check — Cadu is a marketplace, not a lender. When you apply with a lender, that lender decides whether to run a soft or hard credit check, so review its terms before you apply.",
   },
 ];
 
 const benefits = [
   { icon: DollarSign, title: "Up to $65,000", desc: "High-limit financing for major cosmetic procedures" },
   { icon: Clock, title: "Fast decisions", desc: "Many lenders provide decisions in minutes" },
-  { icon: Shield, title: "Soft check only", desc: "Compare without affecting your credit score" },
+  { icon: Shield, title: "No credit check to compare", desc: "Cadu doesn't check your credit — each lender sets its own application process" },
   { icon: Star, title: "Top lenders", desc: "CareCredit, Alphaeon, Cherry & more" },
 ];
 
