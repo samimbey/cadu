@@ -19,6 +19,9 @@ Deno.serve(async (req) => {
     const post = posts[0];
     const description = post.meta_description || post.excerpt || '';
     const postUrl = `https://cadunow.com/Blog?post=${slug}`;
+    // og:url must point at this share link itself. If it points at /Blog?post=..., link-preview
+    // scrapers (LinkedIn) follow it and pick up the generic /Blog title Base44 serves there.
+    const shareUrl = `https://cadunow.com/functions/blogMeta?slug=${encodeURIComponent(slug)}`;
     const esc = (s) => s.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     // If JSON requested (from index.html inline script), return JSON
@@ -35,7 +38,7 @@ Deno.serve(async (req) => {
   <meta name="description" content="${esc(description)}" />
   <meta property="og:title" content="${esc(post.title)}" />
   <meta property="og:description" content="${esc(description)}" />
-  <meta property="og:url" content="${postUrl}" />
+  <meta property="og:url" content="${shareUrl}" />
   <meta property="og:type" content="article" />
   ${post.cover_image_url ? `<meta property="og:image" content="${post.cover_image_url}" />` : ''}
   <meta name="twitter:card" content="summary_large_image" />
