@@ -19,7 +19,7 @@ export const LENDER_ACCESS = {
 };
 
 export const CTA_LABEL = {
-  direct: "Check your rate",
+  direct: "Apply now",
   find_provider: "Find a provider",
   ask_provider: "Ask your provider",
   hospital: "How to enroll",
