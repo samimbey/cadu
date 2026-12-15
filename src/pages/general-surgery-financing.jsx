@@ -33,7 +33,7 @@ const faqs = [
 const benefits = [
   { icon: DollarSign, title: "Up to $50,000", description: "Borrow enough to cover surgery, anesthesia, and recovery costs" },
   { icon: Clock, title: "Fast approval", description: "Get a decision in minutes and funds within days" },
-  { icon: CreditCard, title: "Soft credit check", description: "Check your options without impacting your credit score" },
+  { icon: CreditCard, title: "No credit check to compare", description: "Cadu doesn't check your credit — each lender sets its own application process" },
   { icon: CheckCircle, title: "Fixed monthly payments", description: "Predictable payments with no surprise rate changes" },
 ];
 
