@@ -87,7 +87,10 @@ Be concise and use simple language a non-expert can understand.`,
       <div className="flex gap-3 p-4 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
         <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
         <p>
-          <strong>Disclaimer:</strong> This tool provides general educational explanations only and is not financial, legal, or medical advice. Always verify charges directly with your provider or insurer. Do not upload bills containing sensitive information you're not comfortable sharing.
+          <strong>Disclaimer:</strong> This tool provides general educational explanations only and is not financial, legal, or medical advice. Always verify charges directly with your provider or insurer.
+          <br />
+          <strong>Protect your privacy:</strong> before uploading, cover or cross out your Social Security number, insurance member ID and any account or card numbers. Your bill is stored privately and is only shared with our AI through a link that expires within minutes. See our{" "}
+          <Link to="/Privacy" className="underline underline-offset-2">Privacy Policy</Link>.
         </p>
       </div>
 
