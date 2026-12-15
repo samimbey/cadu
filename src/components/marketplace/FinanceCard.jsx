@@ -98,120 +98,106 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1 }}
+      transition={{ delay: Math.min(index, 3) * 0.08 }}
+      className="h-full"
     >
       <Card className={cn(
-        "relative overflow-hidden transition-all duration-300 hover:shadow-lg",
+        "relative overflow-hidden transition-all duration-300 hover:shadow-lg h-full",
         isSelected && "ring-2 ring-primary shadow-lg"
       )}>
-        <CardContent className="p-6">
-          {badge ? (
-            <div className={cn("inline-block mb-3 text-[11px] font-semibold px-2 py-0.5 rounded-full border", badge.color)}>
-              {badge.label}
+        <CardContent className="p-6 flex flex-col h-full">
+          {/* Header: logo, name, and (when relevant) one fit label */}
+          <div className="flex items-center gap-3 mb-3">
+            <LenderLogo option={option} />
+            <div className="min-w-0">
+              <h3 className="font-bold text-lg text-foreground leading-tight">{option.name}</h3>
+              {badge && (
+                <span className={cn("inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full border", badge.color)}>
+                  {badge.label}
+                </span>
+              )}
             </div>
-          ) : !hideMatchScore ? (
-            <div className="h-[22px] mb-3" aria-hidden="true" />
-          ) : null}
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <LenderLogo option={option} />
-              <div>
-                <div>
-                  <h3 className="font-bold text-lg text-foreground leading-tight">{option.name}</h3>
-                  {option.repaymentTerms && (
-                    <p className="text-xs text-muted-foreground mt-0.5">Terms: {option.repaymentTerms}</p>
-                  )}
-                </div>
-              </div>
-            </div>
-
           </div>
 
           <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
             {option.description}
           </p>
 
+          {/* The number people care about most */}
           {est && (
-            <div className="rounded-lg border border-primary/20 bg-primary/5 p-3 mb-4">
-              <p className="text-xs text-muted-foreground">Estimated monthly payment</p>
-              <p className="text-lg font-bold text-foreground">
+            <div className="rounded-lg bg-primary/5 border border-primary/15 px-4 py-3 mb-3">
+              <p className="text-xl font-bold text-foreground">
                 {est.hi == null
                   ? `From $${est.lo.toLocaleString()}/mo`
                   : est.lo === est.hi
                     ? `About $${est.lo.toLocaleString()}/mo`
                     : `$${est.lo.toLocaleString()} – $${est.hi.toLocaleString()}/mo`}
               </p>
-              <p className="text-[11px] text-muted-foreground">
-                For ${amount.toLocaleString()} over {est.months} months, depending on the rate you're offered. Estimate only.
+              <p className="text-xs text-muted-foreground">
+                Est. for ${amount.toLocaleString()} over {est.months} months
               </p>
-              {est.rangeNote && <p className="text-[11px] text-amber-700 mt-1">{est.rangeNote}</p>}
+              {est.rangeNote && <p className="text-xs text-amber-700 mt-1">{est.rangeNote}</p>}
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-4 mb-4">
-            <div className="bg-muted/50 rounded-lg p-3">
-              <p className="text-xs text-muted-foreground">APR Range</p>
-              <p className="font-bold text-foreground">{option.aprRange}</p>
+          {/* Three quick facts */}
+          <dl className="grid grid-cols-3 gap-2 mb-3 text-center">
+            <div className="bg-muted/50 rounded-lg px-2 py-2">
+              <dt className="text-[11px] text-muted-foreground">APR</dt>
+              <dd className="text-sm font-semibold text-foreground leading-snug">{option.aprRange}</dd>
             </div>
-            <div className="bg-muted/50 rounded-lg p-3">
-              <p className="text-xs text-muted-foreground">Credit Needed</p>
-              <p className="font-bold text-foreground">{CREDIT_NEEDED[option.minCredit] || option.minCredit}</p>
+            <div className="bg-muted/50 rounded-lg px-2 py-2">
+              <dt className="text-[11px] text-muted-foreground">Credit</dt>
+              <dd className="text-sm font-semibold text-foreground leading-snug">{CREDIT_NEEDED[option.minCredit] || option.minCredit}</dd>
             </div>
-            <div className="bg-muted/50 rounded-lg p-3">
-              <p className="text-xs text-muted-foreground">Loan Range</p>
-              <p className="font-bold text-foreground">{option.loanRange}</p>
+            <div className="bg-muted/50 rounded-lg px-2 py-2">
+              <dt className="text-[11px] text-muted-foreground">Amounts</dt>
+              <dd className="text-sm font-semibold text-foreground leading-snug">{option.loanRange}</dd>
             </div>
-            <div className="bg-muted/50 rounded-lg p-3">
-              <p className="text-xs text-muted-foreground">Promo Period</p>
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger className="flex items-center gap-1 text-left">
-                    <p className="font-bold text-foreground text-left">{option.promoOffer || "N/A"}</p>
-                    {option.promoOffer && <Info className="w-3 h-3 text-muted-foreground" />}
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p className="text-xs max-w-xs">{option.promoDetails || "No promotional offer available"}</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            </div>
-          </div>
+          </dl>
 
-          {option.deferredInterest && (
-            <div className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 mb-4">
-              <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-              <p className="text-xs text-amber-900 leading-relaxed">
-                <span className="font-semibold">Watch out for deferred interest.</span> If the promo balance isn't paid in full by the end of the promo period, you may be charged interest back to the original purchase date.
-              </p>
-            </div>
-          )}
+          {/* At most one short heads-up per card */}
+          {option.deferredInterest ? (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger className="flex items-start gap-1.5 text-left text-xs text-amber-800 mb-3">
+                  <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+                  <span><span className="font-semibold">Deferred interest:</span> pay the promo balance off in time, or interest is charged back to day one.</span>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p className="text-xs max-w-xs">If the promo balance isn't paid in full by the end of the promo period, you may be charged interest back to the original purchase date.</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          ) : option.viaProvider ? (
+            <p className="flex items-start gap-1.5 text-xs text-blue-800 mb-3">
+              <Building2 className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
+              <span><span className="font-semibold">Ask your hospital:</span> offered through hospital billing offices that use {option.name}.</span>
+            </p>
+          ) : option.promoOffer ? (
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger className="flex items-start gap-1.5 text-left text-xs text-muted-foreground mb-3">
+                  <Check className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
+                  <span>{option.promoOffer}{option.repaymentTerms ? ` · ${option.repaymentTerms}` : ""}</span>
+                  <Info className="w-3 h-3 flex-shrink-0 mt-0.5" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p className="text-xs max-w-xs">{option.promoDetails}</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          ) : option.repaymentTerms ? (
+            <p className="flex items-start gap-1.5 text-xs text-muted-foreground mb-3">
+              <Check className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
+              <span>Terms: {option.repaymentTerms}</span>
+            </p>
+          ) : null}
 
-          {option.viaProvider && (
-            <div className="flex gap-2 rounded-lg border border-blue-200 bg-blue-50 p-3 mb-4">
-              <Building2 className="w-4 h-4 text-blue-700 flex-shrink-0 mt-0.5" />
-              <p className="text-xs text-blue-900 leading-relaxed">
-                <span className="font-semibold">Ask your hospital first.</span> {option.name} is offered through participating hospitals and providers — call your provider's billing office and ask if they use it.
-              </p>
-            </div>
-          )}
-
-          <div className="space-y-2 mb-4">
-            <p className="text-xs font-medium text-muted-foreground">Key Features:</p>
-            <div className="flex flex-wrap gap-2 justify-start">
-              {option.features.slice(0, 3).map((feature, i) => (
-                <span key={i} className="inline-flex items-center gap-1 text-xs bg-muted px-2 py-1 rounded-full w-fit">
-                  <Check className="w-3 h-3 text-primary" />
-                  {feature}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <p className="text-[10px] text-muted-foreground mb-4 leading-relaxed">
-            Terms may change. Please verify details with the lender before applying.
+          <div className="mt-auto">
+          <p className="text-[11px] text-muted-foreground mb-2">
+            Browsing on Cadu won't affect your credit. Estimates only — confirm terms with the lender.
           </p>
-
-          <p className="text-[10px] text-emerald-600 mb-2">✓ Browsing on Cadu won't affect your credit.</p>
           <div className="flex gap-2">
             <Button 
               variant="outline" 
@@ -243,6 +229,7 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
               View Offer
               <ExternalLink className="w-4 h-4 ml-1" />
             </Button>
+          </div>
           </div>
         </CardContent>
       </Card>
