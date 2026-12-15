@@ -293,7 +293,7 @@ export default function Marketplace() {
 
   const [filters, setFilters] = useState({
     sortBy: "match",
-    lowCreditOnly: !personalized ? false : creditRank === 0,
+    lowCreditOnly: false,
     promoOnly: false,
   });
 
