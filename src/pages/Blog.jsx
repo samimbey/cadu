@@ -9,6 +9,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { base44 } from "@/api/base44Client";
 import NavMenu from "@/components/marketplace/NavMenu";
+import { useAuth } from "@/lib/AuthContext";
 
 const categoryLabels = {
   dental: "Dental",
@@ -36,6 +37,9 @@ function PostCard({ post, onClick }) {
         />
       )}
       <div className="p-6">
+        {!post.published && (
+          <span className="inline-block text-xs font-semibold text-amber-800 bg-amber-100 rounded px-2 py-0.5 mb-2 mr-2">Draft</span>
+        )}
         {post.category && (
           <span className="text-xs font-semibold text-primary uppercase tracking-widest mb-2 block">
             {categoryLabels[post.category] || post.category}
@@ -84,6 +88,11 @@ function PostDetail({ post, onBack }) {
       </button>
       {post.cover_image_url && (
         <img src={post.cover_image_url} alt={post.title} className="w-full h-72 object-cover rounded-xl mb-8" />
+      )}
+      {!post.published && (
+        <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <strong>Draft preview.</strong> Only admins can see this. Visitors and search engines won't see it until you set it to published.
+        </div>
       )}
       {post.category && (
         <span className="text-xs font-semibold text-primary uppercase tracking-widest mb-3 block">
@@ -157,11 +166,24 @@ export default function Blog() {
   const [loading, setLoading] = useState(true);
   const [searchParams, setSearchParams] = useSearchParams();
   const [selectedPost, setSelectedPost] = useState(null);
+  const [drafts, setDrafts] = useState([]);
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
 
   const fetchPosts = useCallback(async () => {
     const data = await base44.entities.BlogPost.filter({ published: true }, "-published_date", 50);
     setPosts(data);
   }, []);
+
+  useEffect(() => {
+    if (!isAdmin) {
+      setDrafts([]);
+      return;
+    }
+    base44.entities.BlogPost.filter({ published: false }, "-created_date", 50)
+      .then(setDrafts)
+      .catch(() => setDrafts([]));
+  }, [isAdmin]);
 
   const handleRefresh = useCallback(async () => {
     setLoading(true);
@@ -177,13 +199,14 @@ export default function Blog() {
 
   useEffect(() => {
     const slug = searchParams.get("post");
-    if (slug && posts.length > 0) {
-      const found = posts.find((p) => p.slug === slug);
+    const visible = [...posts, ...drafts];
+    if (slug && visible.length > 0) {
+      const found = visible.find((p) => p.slug === slug || p.id === slug);
       if (found) setSelectedPost(found);
     } else if (!slug) {
       setSelectedPost(null);
     }
-  }, [searchParams, posts]);
+  }, [searchParams, posts, drafts]);
 
   const handleSelectPost = (post) => {
     setSelectedPost(post);
@@ -225,6 +248,19 @@ export default function Blog() {
                 Tips and guides to help you navigate healthcare financing.
               </p>
             </motion.div>
+
+            {isAdmin && drafts.length > 0 && (
+              <section className="mb-14">
+                <h2 className="text-sm font-semibold uppercase tracking-widest text-amber-800 mb-4">
+                  Drafts · visible to admins only
+                </h2>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {drafts.map((post) => (
+                    <PostCard key={post.id} post={post} onClick={handleSelectPost} />
+                  ))}
+                </div>
+              </section>
+            )}
 
             {loading ? (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
