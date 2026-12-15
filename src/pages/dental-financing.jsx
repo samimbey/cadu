@@ -29,7 +29,7 @@ const faqs = [
 const benefits = [
   { icon: DollarSign, title: "0% APR options", desc: "Promotional interest-free plans at thousands of dental offices" },
   { icon: Clock, title: "Fast decisions", desc: "Many lenders provide decisions in seconds, not days" },
-  { icon: Shield, title: "No credit impact", desc: "Soft credit checks only — comparing won't hurt your score" },
+  { icon: Shield, title: "No credit check to compare", desc: "Cadu doesn't check your credit — each lender sets its own application process" },
   { icon: Star, title: "Top-rated lenders", desc: "Only vetted, highly-rated dental financing providers" },
 ];
 
