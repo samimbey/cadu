@@ -5,6 +5,7 @@ import { ExternalLink, X, Check, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { base44 } from "@/api/base44Client";
 import { track } from "@/lib/track";
+import { LenderLogo } from "@/components/marketplace/FinanceCard";
 
 export default function ComparisonModal({ isOpen, onClose, options, funnelContext = {} }) {
   if (options.length === 0) return null;
