@@ -128,9 +128,15 @@ export default function Onboarding() {
         </div>
 
         <div className="relative z-10">
-          <span className="text-3xl font-light tracking-tight text-white" style={{ fontFamily: "Georgia, serif" }}>
+          <Link
+            to={createPageUrl("Home")}
+            onClick={() => track("onboarding_exit_home", { step: currentStep })}
+            className="text-3xl font-light tracking-tight text-white hover:opacity-80 transition-opacity"
+            style={{ fontFamily: "Georgia, serif" }}
+            aria-label="Cadu home"
+          >
             cadu
-          </span>
+          </Link>
         </div>
 
         <div className="relative z-10">
@@ -168,7 +174,7 @@ export default function Onboarding() {
       <div className="flex-1 flex flex-col min-h-screen bg-white">
         {/* Mobile header */}
         <header className="lg:hidden py-6 px-4 flex justify-center">
-          <Link to={createPageUrl("Home")} className="text-2xl font-light tracking-tight text-primary hover:opacity-70 transition-opacity" style={{ fontFamily: "Georgia, serif" }}>
+          <Link to={createPageUrl("Home")} onClick={() => track("onboarding_exit_home", { step: currentStep })} className="text-2xl font-light tracking-tight text-primary hover:opacity-70 transition-opacity" style={{ fontFamily: "Georgia, serif" }}>
             cadu
           </Link>
         </header>
@@ -202,7 +208,7 @@ export default function Onboarding() {
             </div>
             <div className="flex items-center gap-1">
               <DollarSign className="w-4 h-4" />
-              <span>No Impact on Credit</span>
+              <span>No credit check</span>
             </div>
           </div>
         </footer>
