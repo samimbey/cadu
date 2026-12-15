@@ -10,7 +10,7 @@ import { track } from "@/lib/track";
 const LENDERS = [
   { id: "carecredit", name: "CareCredit", applyUrl: "https://www.carecredit.com/apply/", info: "0%–32.99% APR, $200–$25,000, good credit, 6–60 mo, wide provider network" },
   { id: "prosper", name: "Prosper Healthcare Lending", applyUrl: "https://www.prosper.com/healthcare", info: "8.99%–35.99% APR, $2,000–$50,000, fair credit, 24–72 mo, fixed rates" },
-  { id: "lendingclub", name: "Happen Bank (formerly LendingClub)", applyUrl: "https://www.happen.com/", info: "5.96%–35.99% APR, $1,000–$75,000, fair credit, 24–84 mo" },
+  { id: "lendingclub", name: "Happen Bank (formerly LendingClub)", applyUrl: "https://www.happen.com/financing-solutions/health-wellness", info: "5.96%–35.99% APR, $1,000–$75,000, fair credit, 24–84 mo" },
   { id: "alphaeon", name: "Alphaeon Credit", applyUrl: "https://goalphaeon.com/", info: "0%–32.99% APR, $250–$25,000, good credit, elective/cosmetic focus" },
   { id: "greensky", name: "GreenSky", applyUrl: "https://www.greensky.com/", info: "0%–29.99% APR, $500–$25,000, good credit, up to 144 mo" },
   { id: "accessone", name: "AccessOne", applyUrl: "https://accessonepay.com/patients/", info: "0% or low-interest plans, no min or max balance, no credit check required" },
