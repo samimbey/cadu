@@ -2,11 +2,40 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Helmet } from "react-helmet-async";
-import { ArrowRight, CheckCircle, ChevronDown, ChevronUp, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle, ChevronDown, ChevronUp, Phone, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import NavMenu from "@/components/marketplace/NavMenu";
 import RelatedPages from "@/components/RelatedPages";
 import ExplainMyBill from "@/components/calculators/ExplainMyBill";
+
+const LAST_REVIEWED = "December 2026";
+
+const sources = [
+  {
+    label: "CMS: Your medical bill rights when you're not using insurance (good faith estimates)",
+    href: "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/know-your-rights/without-insurance",
+  },
+  {
+    label: "CMS: Dispute a bill that's $400+ over your good faith estimate",
+    href: "https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/get-help/dispute-medical-bill",
+  },
+  {
+    label: "CMS: How to apply for hospital financial assistance",
+    href: "https://www.cms.gov/medical-bill-rights/help/guides/financial-assistance",
+  },
+  {
+    label: "IRS: Financial assistance policies at nonprofit hospitals (Section 501(r))",
+    href: "https://www.irs.gov/charities-non-profits/financial-assistance-policies-faps",
+  },
+  {
+    label: "CFPB: Medical debt and your credit report",
+    href: "https://www.consumerfinance.gov/about-us/blog/medical-debt-anything-already-paid-or-under-500-should-no-longer-be-on-your-credit-report",
+  },
+  {
+    label: "AnnualCreditReport.com: Get your free credit reports",
+    href: "https://www.annualcreditreport.com",
+  },
+];
 
 const PAGE_TITLE = "Explain My Medical Bill: How to Read, Check & Negotiate It | Cadu";
 const PAGE_DESCRIPTION =
@@ -161,10 +190,18 @@ export default function ExplainMyBillPage() {
           or whether you owe it at all. Upload a photo of your bill and we'll explain every line in plain English and
           flag charges worth questioning.
         </p>
-        <p className="text-muted-foreground leading-relaxed mb-10">
+        <p className="text-muted-foreground leading-relaxed mb-6">
           Below the tool, you'll find a step-by-step guide to spotting billing errors, asking for financial assistance and
           negotiating the balance before you pay.
         </p>
+        <div className="flex gap-3 p-4 mb-10 rounded-xl border border-border bg-secondary text-sm text-muted-foreground">
+          <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-primary" />
+          <p>
+            <strong className="text-foreground">General information, not legal or financial advice.</strong> Your rights can
+            depend on your state, your insurance plan and the provider. Last reviewed {LAST_REVIEWED}; see the official
+            sources at the end of this page.
+          </p>
+        </div>
 
         <div className="border border-border rounded-2xl p-6 md:p-8 bg-white shadow-sm">
           <ExplainMyBill />
@@ -309,6 +346,27 @@ export default function ExplainMyBillPage() {
           </p>
         </Section>
 
+        <Section title="When to get professional help">
+          <p className="text-muted-foreground leading-relaxed mb-4">
+            This guide covers the common steps, but some situations call for an expert. Consider getting help if:
+          </p>
+          <ul className="space-y-2 mb-4">
+            {[
+              ["The bill is large or complicated,", "for example a hospital stay or surgery: a medical billing advocate can review it and negotiate for you, usually for a fee."],
+              ["Your insurer denied a claim:", "your plan must explain how to appeal, and your state insurance department can help if the appeal stalls."],
+              ["You're being sued, threatened with legal action or contacted by collectors you think are acting unfairly:", "talk to a consumer lawyer or local legal aid office, or contact your state attorney general's consumer protection office."],
+              ["You think a surprise-billing rule was broken:", "you can submit a complaint through the federal No Surprises Help Desk at cms.gov."],
+            ].map(([lead, rest]) => (
+              <li key={lead} className="flex items-start gap-3">
+                <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-1" />
+                <span className="text-muted-foreground">
+                  <strong className="text-foreground font-semibold">{lead}</strong> {rest}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <section className="mt-16 pt-12 border-t border-border">
           <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
             Frequently asked questions
@@ -318,6 +376,22 @@ export default function ExplainMyBillPage() {
               <FAQ key={faq.q} {...faq} />
             ))}
           </div>
+        </section>
+
+        <section className="mt-16 pt-12 border-t border-border">
+          <h2 className="text-xl font-normal text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+            Sources
+          </h2>
+          <p className="text-sm text-muted-foreground mb-4">Last reviewed {LAST_REVIEWED}. Rules can change, so check the official pages below.</p>
+          <ul className="space-y-2">
+            {sources.map(({ label, href }) => (
+              <li key={href} className="text-sm">
+                <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <p className="text-xs text-muted-foreground mt-12 pb-8 leading-relaxed">
