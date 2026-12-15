@@ -205,7 +205,7 @@ const financeOptions = [
     applicationTime: "30 seconds",
     fundingTime: "Instant decision",
     features: ["Broad eligibility", "No hard credit check", "True 0% APR", "No data selling"],
-    applyUrl: "https://finder.withcherry.com",
+    applyUrl: "https://withcherry.com/general-finder",
     procedures: ["dental", "cosmetic", "vision", "veterinary", "hearing", "general_medical", "other"],
     matchScore: 91,
     featured: true,

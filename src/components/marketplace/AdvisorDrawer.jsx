@@ -17,7 +17,7 @@ const LENDERS = [
   { id: "accessone", name: "AccessOne", applyUrl: "https://accessonepay.com/patients/", info: "0% or low-interest plans, no min or max balance, no credit check required" },
   { id: "scratchpay", name: "Scratchpay", applyUrl: "https://scratchpay.com/practices/search", info: "0%–36% APR, $200–$10,000, fair credit, 12–24 mo, quick process" },
   { id: "sunbit", name: "Sunbit", applyUrl: "https://sunbit.com/consumer/shop-directory", info: "0%–35.99% APR, $50–$20,000, broad eligibility, soft credit check, 3–72 mo" },
-  { id: "cherry", name: "Cherry", applyUrl: "https://finder.withcherry.com", info: "0%–35.99% APR, $35–$65,000, fair credit, true 0% APR, no hard credit check" },
+  { id: "cherry", name: "Cherry", applyUrl: "https://withcherry.com/general-finder", info: "0%–35.99% APR, $35–$65,000, fair credit, true 0% APR, no hard credit check" },
   { id: "payzen", name: "PayZen", applyUrl: "https://payzen.com/patient-financing/", info: "0% interest, any amount, AI-powered personalized plans" },
   { id: "patientfi", name: "PatientFi", applyUrl: "https://search.patientfi.com/", info: "5.99%–34.99% APR, $200–$60,000, good credit, soft credit check" },
   { id: "carepayment", name: "CarePayment", applyUrl: "https://www.carepayment.com/for-patients/", info: "0% APR, no min or max balance, no credit check, enroll through a participating hospital's billing office" },
@@ -39,7 +39,7 @@ ${LENDER_LIST}
 
 IMPORTANT: When recommending lenders, ALWAYS include their link as a markdown hyperlink, and word it to match how patients get that lender:
 - Applies directly: e.g. [Apply to CareCredit](https://www.carecredit.com/apply/).
-- Only at enrolled providers: e.g. [Find a provider that offers Cherry](https://finder.withcherry.com), and suggest asking their provider which plans they accept. Never tell someone to "apply" to these on their own.
+- Only at enrolled providers: e.g. [Find a provider that offers Cherry](https://withcherry.com/general-finder), and suggest asking their provider which plans they accept. Never tell someone to "apply" to these on their own.
 - Through a hospital: e.g. [How to enroll in CarePayment](https://www.carepayment.com/for-patients/), and tell them to ask their hospital's billing office.
 Never say you can't provide links.
 
