@@ -78,7 +78,7 @@ const financeOptions = [
     applicationTime: "Minutes",
     fundingTime: "2-4 business days",
     features: ["Joint applications", "No origination fee options", "Rate checking", "Autopay discount"],
-    applyUrl: "https://www.happen.com/",
+    applyUrl: "https://www.happen.com/financing-solutions/health-wellness",
     procedures: ["dental", "cosmetic", "vision", "fertility", "bariatric", "general_medical", "other"],
     matchScore: 85,
     featured: false,
