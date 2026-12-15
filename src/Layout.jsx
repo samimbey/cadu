@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import LegacyRedirect from "@/components/LegacyRedirect";
 import { useEffect } from "react";
-import { setCurrentPath, track } from "@/lib/track";
+import { setCurrentPath, track, getVisitSource } from "@/lib/track";
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -15,6 +15,23 @@ export default function Layout({ children, currentPageName }) {
   useEffect(() => {
     setCurrentPath(location.pathname);
   }, [location.pathname]);
+
+  // Funnel step 1: every page view, with where the visit came from.
+  // Blog posts are told apart by their ?post= slug.
+  const postSlug = new URLSearchParams(location.search).get("post");
+  useEffect(() => {
+    const source = getVisitSource();
+    track("page_viewed", {
+      page_name: currentPageName || null,
+      post: postSlug || null,
+      is_landing: Boolean(source.is_landing),
+      channel: source.channel || null,
+      referrer_domain: source.referrer_domain || null,
+      utm_source: source.utm_source || null,
+      utm_campaign: source.utm_campaign || null,
+      landing_page: source.landing_page || null,
+    });
+  }, [location.pathname, postSlug]);
 
   // Funnel step: any click on a "find my options" style link (to Onboarding or Marketplace).
   useEffect(() => {
