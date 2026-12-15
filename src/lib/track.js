@@ -69,7 +69,9 @@ export function getVisitSource() {
     const params = new URLSearchParams(window.location.search);
     let refHost = "";
     try {
-      refHost = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+      // Share links (functions/blogMeta) forward the original referrer as ?src=
+      const ref = params.get("src") || document.referrer;
+      refHost = ref ? new URL(ref).hostname.replace(/^www\./, "") : "";
     } catch {}
     if (refHost === window.location.hostname.replace(/^www\./, "")) refHost = "";
     const source = {
