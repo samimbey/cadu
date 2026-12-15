@@ -11,6 +11,9 @@ import { base44 } from "@/api/base44Client";
 import NavMenu from "@/components/marketplace/NavMenu";
 import { useAuth } from "@/lib/AuthContext";
 
+// Private key for previewing unpublished posts: /Blog?preview=<key>
+const DRAFT_PREVIEW_KEY = "iip6NPBeRog7";
+
 const categoryLabels = {
   dental: "Dental",
   cosmetic: "Cosmetic",
@@ -79,6 +82,7 @@ function PostDetail({ post, onBack }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post.title} />
         <meta name="twitter:description" content={post.excerpt || post.meta_description || ""} />
+        {!post.published && <meta name="robots" content="noindex, nofollow" />}
       </Helmet>
       <button
         onClick={onBack}
@@ -91,7 +95,7 @@ function PostDetail({ post, onBack }) {
       )}
       {!post.published && (
         <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          <strong>Draft preview.</strong> Only admins can see this. Visitors and search engines won't see it until you set it to published.
+          <strong>Draft preview.</strong> Only people with the preview link can see this. It won't appear on the blog or in search until you set it to published.
         </div>
       )}
       {post.category && (
@@ -168,7 +172,9 @@ export default function Blog() {
   const [selectedPost, setSelectedPost] = useState(null);
   const [drafts, setDrafts] = useState([]);
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin";
+  const previewKey = searchParams.get("preview");
+  const isPreview = previewKey === DRAFT_PREVIEW_KEY;
+  const isAdmin = user?.role === "admin" || isPreview;
 
   const fetchPosts = useCallback(async () => {
     const data = await base44.entities.BlogPost.filter({ published: true }, "-published_date", 50);
@@ -210,12 +216,12 @@ export default function Blog() {
 
   const handleSelectPost = (post) => {
     setSelectedPost(post);
-    setSearchParams({ post: post.slug || post.id });
+    setSearchParams(isPreview ? { post: post.slug || post.id, preview: previewKey } : { post: post.slug || post.id });
   };
 
   const handleBack = () => {
     setSelectedPost(null);
-    setSearchParams({});
+    setSearchParams(isPreview ? { preview: previewKey } : {});
   };
 
   return (
@@ -252,7 +258,7 @@ export default function Blog() {
             {isAdmin && drafts.length > 0 && (
               <section className="mb-14">
                 <h2 className="text-sm font-semibold uppercase tracking-widest text-amber-800 mb-4">
-                  Drafts · visible to admins only
+                  Drafts · visible only with the preview link
                 </h2>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {drafts.map((post) => (
