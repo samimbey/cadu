@@ -108,7 +108,7 @@ export default function CantAffordMedicalBill() {
               </li>
             ))}
           </ul>
-          <p className="text-muted-foreground leading-relaxed">If you find an error, contact the provider's billing department and request a corrected bill.</p>
+          <p className="text-muted-foreground leading-relaxed">If you find an error, contact the provider's billing department and request a corrected bill. Not sure what a charge means? <Link to="/ExplainMyBill" className="text-primary underline underline-offset-2">Upload your bill for a free line-by-line explanation</Link>.</p>
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mt-12 pt-12 border-t border-border">
