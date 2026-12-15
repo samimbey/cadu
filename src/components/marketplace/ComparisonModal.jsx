@@ -5,6 +5,7 @@ import { ExternalLink, X, Check, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { base44 } from "@/api/base44Client";
 import { track } from "@/lib/track";
+import { accessFor, ctaLabelFor } from "@/lib/lenderAccess";
 import { LenderLogo } from "@/components/marketplace/FinanceCard";
 
 export default function ComparisonModal({ isOpen, onClose, options, funnelContext = {} }) {
@@ -102,6 +103,7 @@ export default function ComparisonModal({ isOpen, onClose, options, funnelContex
                           lender: option.name,
                           lender_id: option.id,
                           source: "compare",
+                          cta_type: accessFor(option.id),
                           match_score: option.matchScore ?? null,
                           ...funnelContext,
                         });
@@ -110,7 +112,7 @@ export default function ComparisonModal({ isOpen, onClose, options, funnelContex
                       }}
                       className="w-full bg-secondary hover:bg-secondary/90"
                     >
-                      Apply Now
+                      {ctaLabelFor(option.id)}
                       <ExternalLink className="w-4 h-4 ml-1" />
                     </Button>
                   </td>
