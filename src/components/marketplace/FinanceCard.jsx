@@ -151,7 +151,7 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
             Terms may change. Please verify details with the lender before applying.
           </p>
 
-          <p className="text-[10px] text-emerald-600 mb-2">✓ Checking options won't affect your credit.</p>
+          <p className="text-[10px] text-emerald-600 mb-2">✓ Browsing on Cadu won't affect your credit.</p>
           <div className="flex gap-2">
             <Button 
               variant="outline" 
