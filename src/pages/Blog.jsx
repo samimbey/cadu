@@ -145,7 +145,15 @@ function PostDetail({ post, onBack }) {
             ol: ({ children }) => <ol className="list-decimal pl-6 mb-5 space-y-2 text-foreground">{children}</ol>,
             li: ({ children }) => <li className="text-base leading-relaxed">{children}</li>,
             strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
-            a: ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:text-primary/80">{children}</a>,
+            a: ({ href, children }) => {
+              // Links to Cadu's own pages stay in the same tab so readers flow on to the marketplace.
+              const internal = href && (href.startsWith("/") || /^https?:\/\/(www\.)?cadunow\.com/.test(href));
+              return internal ? (
+                <a href={href} className="text-primary underline underline-offset-2 hover:text-primary/80">{children}</a>
+              ) : (
+                <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:text-primary/80">{children}</a>
+              );
+            },
             blockquote: ({ children }) => <blockquote className="border-l-4 border-primary pl-5 my-6 text-muted-foreground italic">{children}</blockquote>,
             hr: () => <hr className="my-8 border-border" />,
             table: ({ children }) => <div className="overflow-x-auto my-6"><table className="w-full border-collapse text-sm">{children}</table></div>,
