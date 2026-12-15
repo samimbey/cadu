@@ -105,11 +105,13 @@ export default function FinanceCard({ option, index, isSelected, onSelect, onCom
         isSelected && "ring-2 ring-primary shadow-lg"
       )}>
         <CardContent className="p-6">
-          {badge && (
+          {badge ? (
             <div className={cn("inline-block mb-3 text-[11px] font-semibold px-2 py-0.5 rounded-full border", badge.color)}>
               {badge.label}
             </div>
-          )}
+          ) : !hideMatchScore ? (
+            <div className="h-[22px] mb-3" aria-hidden="true" />
+          ) : null}
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3">
               <LenderLogo option={option} />
