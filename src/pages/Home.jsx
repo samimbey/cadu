@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { motion } from "framer-motion";
-import { Shield, Star, Users } from "lucide-react";
+import { Shield, Star, Users, FileText, CalendarClock, ArrowRight } from "lucide-react";
+import { track } from "@/lib/track";
 import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet-async";
 import NavMenu from "@/components/marketplace/NavMenu";
@@ -62,33 +63,49 @@ export default function Home() {
       <main className="flex-1 flex items-center px-8">
         <div className="max-w-5xl mx-auto w-full py-24">
           <div className="flex flex-col lg:flex-row items-center gap-12">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="max-w-2xl"
-            >
+            <div className="max-w-2xl">
               <h1
                 className="text-5xl sm:text-6xl font-normal text-foreground mb-6 leading-tight"
                 style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
               >
                 Find Better Ways to Pay for Care
               </h1>
-              <p className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">
-                Cadu helps you compare financing options for healthcare costs — all in one place.
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed max-w-md">
+                Whether you already have a bill or you're planning care, Cadu helps you find a way to pay — free, and without checking your credit.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <Link to={createPageUrl("Onboarding")}>
-                  <Button className="px-10 py-6 text-base rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-normal">
-                    Get Started
-                  </Button>
+              <p className="text-sm font-medium text-foreground mb-3">Where are you right now?</p>
+              <div className="grid sm:grid-cols-2 gap-3 max-w-xl">
+                <Link
+                  to="/cant-afford-medical-bill"
+                  onClick={() => track("home_path_clicked", { path: "have_bill" })}
+                  className="group flex items-start gap-3 rounded-xl border-2 border-primary bg-primary/5 p-4 hover:bg-primary/10 transition-colors"
+                >
+                  <FileText className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                  <span>
+                    <span className="block font-semibold text-foreground">I already have a bill</span>
+                    <span className="block text-sm text-muted-foreground mt-0.5">Lower it, get help, or set up a payment plan</span>
+                    <span className="inline-flex items-center gap-1 text-sm text-primary font-medium mt-2">Start here <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></span>
+                  </span>
                 </Link>
-                <Link to={createPageUrl("Calculators")} className="text-sm text-primary hover:underline flex items-center gap-1">
-                  Financial Calculators →
+                <Link
+                  to={createPageUrl("Onboarding")}
+                  onClick={() => track("home_path_clicked", { path: "planning" })}
+                  className="group flex items-start gap-3 rounded-xl border-2 border-border p-4 hover:border-primary transition-colors"
+                >
+                  <CalendarClock className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                  <span>
+                    <span className="block font-semibold text-foreground">I'm planning care</span>
+                    <span className="block text-sm text-muted-foreground mt-0.5">Compare financing before a procedure</span>
+                    <span className="inline-flex items-center gap-1 text-sm text-primary font-medium mt-2">Compare options <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" /></span>
+                  </span>
                 </Link>
               </div>
-            </motion.div>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5 text-sm">
+                <Link to="/ExplainMyBill" className="text-primary hover:underline">Explain my bill (free tool) →</Link>
+                <Link to={createPageUrl("Calculators")} className="text-primary hover:underline">Financial calculators →</Link>
+              </div>
+            </div>
 
             <motion.div
               initial={{ opacity: 0, x: 24 }}
@@ -114,6 +131,7 @@ export default function Home() {
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">Browse by procedure</p>
             <div className="flex flex-wrap gap-3">
               {[
+                { label: "Hospital & ER Bills", page: "emergency-medical-financing" },
                 { label: "Dental Financing", page: "dental-financing" },
                 { label: "Cosmetic Surgery", page: "cosmetic-financing" },
                 { label: "Plastic Surgery", page: "plastic-surgery-financing" },
@@ -143,7 +161,7 @@ export default function Home() {
             {[
               { icon: Users, stat: "Free to use", label: "No credit card needed" },
               { icon: Star, stat: "Top lenders", label: "Compared for you" },
-              { icon: Shield, stat: "No impact", label: "Your credit score stays safe" },
+              { icon: Shield, stat: "No credit check", label: "Browsing on Cadu won't affect your credit" },
             ].map(({ icon: Icon, stat, label }) => (
               <div key={label} className="flex items-center gap-4">
                 <Icon className="w-5 h-5 text-primary flex-shrink-0" />
