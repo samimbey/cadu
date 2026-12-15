@@ -284,6 +284,14 @@ export default function ExplainMyBillPage() {
               </li>
             ))}
           </ol>
+          <div className="mt-6 rounded-xl border border-primary/20 bg-primary/5 p-5">
+            <p className="font-semibold text-foreground text-sm mb-1">Free help applying for hospital financial assistance</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              <a href="https://dollarfor.org" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">Dollar For</a>{" "}
+              is a national nonprofit that helps patients check whether they qualify for a hospital's charity care program and
+              walks them through the application, free of charge. Cadu isn't affiliated with Dollar For.
+            </p>
+          </div>
         </Section>
 
         <Section title="What to say when you call the billing office">
