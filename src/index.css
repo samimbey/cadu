@@ -4,38 +4,39 @@
 
 @layer base {
   :root {
+    /* Vibrant brand blue (Dec 2026). Old primary was 224 56% 42% (#2f4fa7). */
     --background: 0 0% 100%;
-    --foreground: 224 56% 20%;
+    --foreground: 228 65% 18%;
 
     --card: 0 0% 100%;
-    --card-foreground: 224 56% 20%;
+    --card-foreground: 228 65% 18%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 56% 20%;
+    --popover-foreground: 228 65% 18%;
 
-    --primary: 224 56% 42%;
+    --primary: 230 85% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 40% 94%;
-    --secondary-foreground: 224 56% 20%;
+    --secondary: 228 90% 95%;
+    --secondary-foreground: 228 65% 18%;
 
-    --muted: 220 30% 96%;
-    --muted-foreground: 224 20% 52%;
+    --muted: 228 60% 97%;
+    --muted-foreground: 226 22% 47%;
 
-    --accent: 220 40% 94%;
-    --accent-foreground: 224 56% 20%;
+    --accent: 228 90% 95%;
+    --accent-foreground: 230 85% 40%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 30% 88%;
-    --input: 220 30% 88%;
-    --ring: 224 56% 42%;
+    --border: 228 45% 89%;
+    --input: 228 45% 89%;
+    --ring: 230 85% 50%;
 
     --radius: 0.5rem;
 
-    --chart-1: 224 56% 42%;
-    --chart-2: 213 60% 55%;
+    --chart-1: 230 85% 50%;
+    --chart-2: 199 89% 55%;
     --chart-3: 200 70% 60%;
     --chart-4: 240 50% 60%;
     --chart-5: 180 50% 45%;
@@ -63,7 +64,7 @@
   --card-foreground: 210 40% 98%;
   --popover: 222 47% 14%;
   --popover-foreground: 210 40% 98%;
-  --primary: 213 80% 60%;
+  --primary: 228 95% 66%;
   --primary-foreground: 0 0% 100%;
   --secondary: 217 33% 20%;
   --secondary-foreground: 210 40% 98%;
@@ -75,7 +76,7 @@
   --destructive-foreground: 0 0% 100%;
   --border: 217 33% 25%;
   --input: 217 33% 25%;
-  --ring: 213 80% 60%;
+  --ring: 228 95% 66%;
 }
 
 /* Custom scrollbar — hide on touch devices */
