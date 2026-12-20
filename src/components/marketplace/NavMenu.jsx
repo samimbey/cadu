@@ -31,6 +31,7 @@ const defaultNavItems = [
 
 // Shown inline in the header on larger screens; everything stays in the menu too.
 const desktopLinks = [
+  { label: "Home", page: "Home", href: "/" },
   { label: "Help With a Bill", page: "cant-afford-medical-bill" },
   { label: "Explain My Bill", page: "ExplainMyBill" },
   { label: "Compare Options", page: "Marketplace" },
@@ -69,9 +70,11 @@ export default function NavMenu({ isMarketplace = false, tone = "light" }) {
     <>
       <div className="flex items-center gap-1">
         <nav className="hidden lg:flex items-center gap-1 mr-2" aria-label="Main">
-          {desktopLinks.map(({ label, page }) => {
-            const href = createPageUrl(page);
-            const active = currentPath === href.toLowerCase();
+          {desktopLinks.map(({ label, page, href: fixedHref }) => {
+            const href = fixedHref || createPageUrl(page);
+            const active = page === "Home"
+              ? currentPath === "/" || currentPath === "/home"
+              : currentPath === href.toLowerCase();
             return (
               <Link
                 key={page}
