@@ -256,7 +256,7 @@ Be concise and use simple language a non-expert can understand.`,
               <Sparkles className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold text-sm text-foreground">Need help covering this bill?</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Compare healthcare financing options matched to your profile. Browsing on Cadu doesn't involve a credit check.</p>
+                <p className="text-xs text-muted-foreground mt-0.5">Compare healthcare financing options matched to your profile. Browsing on Cadu won't affect your credit.</p>
               </div>
             </div>
             <Link to={createPageUrl("Onboarding")} className="flex-shrink-0">
