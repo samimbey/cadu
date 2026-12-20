@@ -62,7 +62,7 @@ export default function Home() {
         </div>
 
         {/* Header */}
-        <header className="relative z-10 px-6 sm:px-8 py-5">
+        <header className="relative z-50 px-6 sm:px-8 py-5">
           <div className="max-w-6xl mx-auto flex items-center justify-between">
             <Link to="/" className="text-3xl font-light tracking-tight text-white" style={{ fontFamily: "Georgia, serif" }}>
               cadu
