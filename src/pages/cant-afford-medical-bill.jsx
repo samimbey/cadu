@@ -64,7 +64,7 @@ export default function CantAffordMedicalBill() {
       <main className="max-w-3xl mx-auto px-6 py-16">
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-4xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
             Can't Afford Your Medical Bill?
           </h1>
           <p className="text-muted-foreground leading-relaxed mb-4">
@@ -112,7 +112,7 @@ export default function CantAffordMedicalBill() {
         </motion.div>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="mt-16 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Step 1: Do Not Ignore the Bill</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Step 1: Do Not Ignore the Bill</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             Ignoring a medical bill does not make it go away. If left unpaid, the balance may be sent to a collections agency, which can have a negative impact on your credit. The earlier you take action, the more options you are likely to have.
           </p>
@@ -122,7 +122,7 @@ export default function CantAffordMedicalBill() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.12 }} className="mt-12 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Step 2: Review the Bill for Errors</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Step 2: Review the Bill for Errors</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             Medical billing errors are common. Before paying anything, review the itemized bill carefully and check for:
           </p>
@@ -144,7 +144,7 @@ export default function CantAffordMedicalBill() {
         </motion.section>
 
         <motion.section id="financial-assistance" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mt-12 pt-12 border-t border-border scroll-mt-6">
-          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Step 3: Ask About Financial Assistance</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Step 3: Ask About Financial Assistance</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             Many hospitals and healthcare systems offer financial assistance programs, sometimes called charity care. These programs may reduce or eliminate the bill for patients who qualify based on income.
           </p>
@@ -165,7 +165,7 @@ export default function CantAffordMedicalBill() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.18 }} className="mt-12 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Step 4: Negotiate the Balance</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Step 4: Negotiate the Balance</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             Providers will often negotiate the balance, especially if you can offer a lump-sum payment or demonstrate financial hardship. You may be able to settle the bill for less than the full amount, or negotiate a reduced rate.
           </p>
@@ -175,7 +175,7 @@ export default function CantAffordMedicalBill() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mt-12 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Step 5: Request a Payment Plan</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Step 5: Request a Payment Plan</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             If you cannot pay in full, ask the provider about an in-house payment plan. Many providers will allow you to pay over several months, sometimes with no interest.
           </p>
@@ -195,7 +195,7 @@ export default function CantAffordMedicalBill() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.22 }} className="mt-12 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Step 6: Consider Medical Financing</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Step 6: Consider Medical Financing</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             If the provider cannot offer a payment plan, or if you want more structured monthly payments, medical financing may be an option. This includes:
           </p>
@@ -217,7 +217,7 @@ export default function CantAffordMedicalBill() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="mt-16 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "var(--font-display)" }}>Frequently Asked Questions</h2>
           <div className="space-y-3">
             {faqs.map(faq => <FAQ key={faq.q} {...faq} />)}
           </div>
@@ -225,7 +225,7 @@ export default function CantAffordMedicalBill() {
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-16 pt-12 border-t border-border">
           <div className="bg-secondary rounded-2xl p-6 sm:p-10 text-center">
-            <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>Tried the steps above and still need help paying?</h2>
+            <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "var(--font-display)" }}>Tried the steps above and still need help paying?</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">Compare payment plans and lenders — including options that work with low or no credit. Browsing on Cadu won't affect your credit.</p>
             <Link to={createPageUrl("Onboarding")}>
               <Button className="w-full sm:w-auto h-12 px-6 sm:px-10 py-5 text-base">Compare Payment Options <ArrowRight className="w-4 h-4 ml-2" /></Button>

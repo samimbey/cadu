@@ -14,7 +14,7 @@ export default function MobileNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-border bg-white"
+      className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-border/70 bg-white/90 backdrop-blur-xl"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       {tabs.map(({ label, icon: Icon, to }) => {

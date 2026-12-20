@@ -66,7 +66,7 @@ export default function Home() {
             <div className="max-w-2xl">
               <h1
                 className="text-4xl sm:text-6xl font-normal text-foreground mb-4 sm:mb-6 leading-tight"
-                style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}
+                style={{ fontFamily: "var(--font-display)" }}
               >
                 Find Better Ways to Pay for Care
               </h1>

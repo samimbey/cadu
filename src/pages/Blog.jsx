@@ -48,7 +48,7 @@ function PostCard({ post, onClick }) {
             {categoryLabels[post.category] || post.category}
           </span>
         )}
-        <h2 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors" style={{ fontFamily: "Georgia, serif" }}>
+        <h2 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors" style={{ fontFamily: "var(--font-display)" }}>
           {post.title}
         </h2>
         {post.excerpt && (
@@ -103,7 +103,7 @@ function PostDetail({ post, onBack }) {
           {categoryLabels[post.category] || post.category}
         </span>
       )}
-      <h1 className="text-4xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+      <h1 className="text-4xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>
         {post.title}
       </h1>
       <div className="flex items-center gap-4 text-sm text-muted-foreground mb-10 pb-6 border-b border-border">
@@ -119,8 +119,8 @@ function PostDetail({ post, onBack }) {
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
-            h1: ({ children }) => <h1 className="text-4xl font-semibold text-foreground mt-10 mb-4" style={{ fontFamily: "Georgia, serif" }}>{children}</h1>,
-            h2: ({ children }) => <h2 className="text-2xl font-semibold text-foreground mt-10 mb-3 pb-2 border-b border-border" style={{ fontFamily: "Georgia, serif" }}>{children}</h2>,
+            h1: ({ children }) => <h1 className="text-4xl font-semibold text-foreground mt-10 mb-4" style={{ fontFamily: "var(--font-display)" }}>{children}</h1>,
+            h2: ({ children }) => <h2 className="text-2xl font-semibold text-foreground mt-10 mb-3 pb-2 border-b border-border" style={{ fontFamily: "var(--font-display)" }}>{children}</h2>,
             h3: ({ children }) => <h3 className="text-xl font-semibold text-foreground mt-8 mb-3">{children}</h3>,
             h4: ({ children }) => <h4 className="text-lg font-semibold text-foreground mt-6 mb-2">{children}</h4>,
             p: ({ children }) => {
@@ -255,7 +255,7 @@ export default function Blog() {
         ) : (
           <>
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-12">
-              <h1 className="text-5xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+              <h1 className="text-5xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>
                 Blog
               </h1>
               <p className="text-lg text-muted-foreground">

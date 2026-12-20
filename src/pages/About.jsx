@@ -71,7 +71,7 @@ export default function About() {
           className="mb-20"
         >
           <p className="text-sm uppercase tracking-widest text-primary mb-4 font-medium">About Cadu</p>
-          <h1 className="text-4xl sm:text-5xl font-normal text-foreground mb-8 leading-snug" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl sm:text-5xl font-normal text-foreground mb-8 leading-snug" style={{ fontFamily: "var(--font-display)" }}>
             Confident healthcare<br />starts with Cadu.
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
@@ -88,7 +88,7 @@ export default function About() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="border-t border-border pt-16 mb-20"
         >
-          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>
             Why we built Cadu
           </h2>
           <p className="text-muted-foreground leading-relaxed max-w-2xl">
@@ -107,7 +107,7 @@ export default function About() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="border-t border-border pt-16 mb-20"
         >
-          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>
             The numbers don't lie
           </h2>
           <div className="grid sm:grid-cols-2 gap-8">
@@ -119,7 +119,7 @@ export default function About() {
                 transition={{ delay: 0.25 + i * 0.08 }}
                 className="border border-border rounded-xl p-6"
               >
-                <p className="text-5xl font-light text-primary mb-3" style={{ fontFamily: "Georgia, serif" }}>
+                <p className="text-5xl font-light text-primary mb-3" style={{ fontFamily: "var(--font-display)" }}>
                   {stat.figure}
                 </p>
                 <p className="text-foreground text-sm leading-relaxed mb-3">{stat.description}</p>
@@ -143,10 +143,10 @@ export default function About() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="border-t border-border pt-16 mb-20"
         >
-          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>
             Our mission
           </h2>
-          <p className="text-xl text-foreground leading-relaxed max-w-2xl font-light" style={{ fontFamily: "Georgia, serif" }}>
+          <p className="text-xl text-foreground leading-relaxed max-w-2xl font-light" style={{ fontFamily: "var(--font-display)" }}>
             "It's our mission to provide you with all the tools and resources you need to make an informed
             decision about how to pay for an upcoming or outstanding medical expense."
           </p>

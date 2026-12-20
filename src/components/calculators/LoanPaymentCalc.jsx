@@ -84,7 +84,7 @@ export default function LoanPaymentCalc() {
         <div className="flex flex-col gap-4">
           <div className="bg-primary rounded-xl p-6 text-primary-foreground text-center">
             <p className="text-sm opacity-80 mb-1">Estimated Monthly Payment</p>
-            <p className="text-5xl font-light" style={{ fontFamily: "Georgia, serif" }}>
+            <p className="text-5xl font-light" style={{ fontFamily: "var(--font-display)" }}>
               {formatCurrency(results.monthly)}
             </p>
             <p className="text-xs opacity-60 mt-1">per month for {term} months</p>

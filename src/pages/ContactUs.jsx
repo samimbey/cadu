@@ -102,7 +102,7 @@ export default function ContactUs() {
       {/* Main Content */}
       <main className="max-w-2xl mx-auto px-4 py-12">
         <div className="mb-12">
-          <h1 className="text-4xl font-normal text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl font-normal text-foreground mb-2" style={{ fontFamily: "var(--font-display)" }}>
             How can we help?
           </h1>
           <p className="text-muted-foreground">Get in touch with our team</p>

@@ -210,7 +210,7 @@ export default function AdminAgents() {
               <Bot className="w-5 h-5 text-primary" />
               <p className="text-xs font-medium uppercase tracking-widest text-primary">AI Agents</p>
             </div>
-            <h1 className="text-3xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>
+            <h1 className="text-3xl font-normal text-foreground mb-3" style={{ fontFamily: "var(--font-display)" }}>
               Cadu Automation Hub
             </h1>
             <p className="text-muted-foreground max-w-xl">

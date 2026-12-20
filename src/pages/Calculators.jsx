@@ -65,7 +65,7 @@ export default function Calculators() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-10"
         >
-          <h1 className="text-4xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl font-normal text-foreground mb-3" style={{ fontFamily: "var(--font-display)" }}>
             Financial Calculators
           </h1>
           <p className="text-muted-foreground max-w-xl">

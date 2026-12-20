@@ -20,7 +20,7 @@ export default function Privacy() {
       <main className="max-w-3xl mx-auto px-6 py-16">
         <div className="mb-12">
           <p className="text-sm text-muted-foreground mb-2">Last Updated: February 26, 2026</p>
-          <h1 className="text-4xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>
             Privacy Policy
           </h1>
           <p className="text-muted-foreground leading-relaxed">

@@ -26,7 +26,7 @@ export default function AffiliateDisclosure() {
       {/* Content */}
       <main className="flex-1 px-8 py-16">
         <div className="max-w-3xl mx-auto">
-          <h1 className="text-4xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl font-normal text-foreground mb-3" style={{ fontFamily: "var(--font-display)" }}>
             Affiliate Disclosure
           </h1>
           <p className="text-sm text-muted-foreground mb-10">Last updated: February 2026</p>

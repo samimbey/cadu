@@ -97,7 +97,7 @@ export default function CreditForMedicalBills() {
         {/* Hero */}
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="py-20 text-center max-w-3xl mx-auto">
           <p className="text-sm uppercase tracking-widest text-primary mb-4 font-medium">Credit for Medical Bills</p>
-          <h1 className="text-5xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-5xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
             Find the right credit option<br />for your medical bills
           </h1>
           <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto leading-relaxed">
@@ -112,7 +112,7 @@ export default function CreditForMedicalBills() {
 
         {/* Options comparison */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>Credit options for medical bills compared</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>Credit options for medical bills compared</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {options.map(({ title, pros, cons }) => (
               <div key={title} className="border border-border rounded-xl p-6">
@@ -140,7 +140,7 @@ export default function CreditForMedicalBills() {
 
         {/* Tips */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>Tips for choosing the right option</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>Tips for choosing the right option</h2>
           <div className="grid sm:grid-cols-2 gap-6 max-w-3xl">
             {[
               { icon: DollarSign, title: "Check for 0% APR first", desc: "If you can pay off the balance within the promotional period, a 0% APR medical credit card is often the cheapest option." },
@@ -163,7 +163,7 @@ export default function CreditForMedicalBills() {
 
         {/* FAQ */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>Frequently asked questions</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>Frequently asked questions</h2>
           <div className="space-y-6 max-w-3xl">
             {faqs.map(({ q, a }) => (
               <div key={q} className="border border-border rounded-xl p-6">
@@ -185,7 +185,7 @@ export default function CreditForMedicalBills() {
         {/* CTA */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="py-16 border-t border-border">
           <div className="bg-secondary rounded-2xl p-10 text-center">
-            <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>See your personalized options</h2>
+            <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>See your personalized options</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">Takes 2 minutes. No impact on your credit score.</p>
             <Link to={createPageUrl("Onboarding") + "?procedure=general_medical"}>
               <Button className="px-10 py-6 text-base">Compare My Credit Options</Button>

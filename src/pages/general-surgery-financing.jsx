@@ -94,7 +94,7 @@ export default function GeneralSurgeryFinancing() {
       <main className="max-w-4xl mx-auto px-4 py-16">
         {/* Hero */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-          <h1 className="text-4xl sm:text-5xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl sm:text-5xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>
             General Surgery Financing
           </h1>
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -120,7 +120,7 @@ export default function GeneralSurgeryFinancing() {
 
         {/* FAQ */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mb-16">
-          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>Frequently Asked Questions</h2>
           <div className="space-y-6">
             {faqs.map(({ q, a }) => (
               <div key={q} className="border-b border-border pb-6">
@@ -133,7 +133,7 @@ export default function GeneralSurgeryFinancing() {
 
         {/* CTA */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="text-center bg-secondary rounded-2xl p-10">
-          <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>Ready to compare your options?</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "var(--font-display)" }}>Ready to compare your options?</h2>
           <p className="text-muted-foreground mb-6">Answer a few quick questions and see personalized surgery financing offers.</p>
           <Link to={createPageUrl("Onboarding")}>
             <Button size="lg" className="px-10">Get Started — It's Free</Button>

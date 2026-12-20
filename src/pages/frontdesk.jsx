@@ -37,7 +37,7 @@ export default function Frontdesk() {
 
           {/* Hero */}
           <div className="text-center mb-10">
-            <h1 className="text-4xl font-normal text-foreground mb-3 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+            <h1 className="text-4xl font-normal text-foreground mb-3 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
               Need Help Paying For<br />Your Procedure?
             </h1>
             <p className="text-primary font-semibold text-lg">Explore Payment Options in Minutes</p>
