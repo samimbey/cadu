@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Menu, X, LayoutGrid, Home, Info, Lock, Settings, ChevronDown, ChevronUp, Mail, BookOpen, Calculator, FileSearch, HandHeart } from "lucide-react";
@@ -55,7 +56,8 @@ const resourceLinks = [
   { label: "Credit for Medical Bills", page: "credit-for-medical-bills" },
 ];
 
-export default function NavMenu({ isMarketplace = false }) {
+export default function NavMenu({ isMarketplace = false, tone = "light" }) {
+  const dark = tone === "dark";
   const [open, setOpen] = useState(false);
   const [proceduresOpen, setProceduresOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
@@ -74,7 +76,11 @@ export default function NavMenu({ isMarketplace = false }) {
               <Link
                 key={page}
                 to={href}
-                className={`px-3 py-2 rounded-md text-sm transition-colors ${active ? "text-primary font-semibold" : "text-foreground hover:text-primary hover:bg-secondary"}`}
+                className={`px-3 py-2 rounded-full text-sm font-medium transition-colors ${
+                  dark
+                    ? active ? "text-white" : "text-white/70 hover:text-white hover:bg-white/10"
+                    : active ? "text-primary font-semibold" : "text-foreground/80 hover:text-primary hover:bg-secondary"
+                }`}
               >
                 {label}
               </Link>
@@ -83,13 +89,15 @@ export default function NavMenu({ isMarketplace = false }) {
         </nav>
         <button
           onClick={() => setOpen(true)}
-          className="p-2 rounded-md hover:bg-secondary transition-colors"
+          className={`p-2 rounded-full transition-colors ${dark ? "hover:bg-white/10" : "hover:bg-secondary"}`}
           aria-label="Open menu"
         >
-          <Menu className="w-5 h-5 text-foreground" />
+          <Menu className={`w-5 h-5 ${dark ? "text-white" : "text-foreground"}`} />
         </button>
       </div>
 
+      {/* Portal to <body> so the drawer always sits above page content, floating buttons and the tab bar. */}
+      {typeof document !== "undefined" && createPortal(
       <AnimatePresence>
         {open && (
           <>
@@ -99,7 +107,7 @@ export default function NavMenu({ isMarketplace = false }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 bg-black/30 z-50"
+              className="fixed inset-0 bg-black/30 z-[250]"
             />
 
             {/* Drawer */}
@@ -108,7 +116,7 @@ export default function NavMenu({ isMarketplace = false }) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.25 }}
-              className="fixed top-0 right-0 h-full w-64 shadow-xl z-[100] flex flex-col"
+              className="fixed top-0 right-0 h-full w-64 shadow-xl z-[260] flex flex-col"
               style={{ backgroundColor: "#ffffff" }}
             >
               <div className="flex items-center justify-between p-5 border-b border-border">
@@ -186,7 +194,9 @@ export default function NavMenu({ isMarketplace = false }) {
             </motion.div>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </>
   );
 }

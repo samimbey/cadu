@@ -528,7 +528,7 @@ export default function Marketplace() {
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-normal text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+              <h1 className="text-2xl sm:text-3xl font-normal text-foreground mb-2" style={{ fontFamily: "var(--font-display)" }}>
                 {personalized ? "Your Payment Options" : "All Payment Options"}
               </h1>
               {personalized ? (

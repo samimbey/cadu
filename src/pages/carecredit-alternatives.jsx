@@ -71,7 +71,7 @@ export default function CarecreditAlternatives() {
       <main className="max-w-3xl mx-auto px-6 py-16">
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <h1 className="text-4xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-4xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
             CareCredit Alternatives
           </h1>
           <p className="text-muted-foreground leading-relaxed mb-4">
@@ -88,7 +88,7 @@ export default function CarecreditAlternatives() {
         </motion.div>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="mt-16 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Why Consider a CareCredit Alternative?</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Why Consider a CareCredit Alternative?</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
             CareCredit works well for many people, but there are common reasons patients look for alternatives:
           </p>
@@ -111,7 +111,7 @@ export default function CarecreditAlternatives() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mt-16 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>Common CareCredit Alternatives</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>Common CareCredit Alternatives</h2>
           <div className="space-y-4">
             {alternatives.map(({ name, desc, bestFor }) => (
               <div key={name} className="border border-border rounded-xl p-6">
@@ -124,7 +124,7 @@ export default function CarecreditAlternatives() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mt-16 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>How to Compare Your Options</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>How to Compare Your Options</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">When evaluating any financing option, consider the following:</p>
           <ul className="space-y-2 mb-6">
             {[
@@ -145,7 +145,7 @@ export default function CarecreditAlternatives() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }} className="mt-16 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "var(--font-display)" }}>Frequently Asked Questions</h2>
           <div className="space-y-3">
             {faqs.map(faq => <FAQ key={faq.q} {...faq} />)}
           </div>
@@ -153,7 +153,7 @@ export default function CarecreditAlternatives() {
 
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-16 pt-12 border-t border-border">
           <div className="bg-secondary rounded-2xl p-10 text-center">
-            <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "Georgia, serif" }}>Compare CareCredit Alternatives</h2>
+            <h2 className="text-2xl font-normal text-foreground mb-3" style={{ fontFamily: "var(--font-display)" }}>Compare CareCredit Alternatives</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">Explore lenders and payment plans that may be a better fit for your situation.</p>
             <Link to={createPageUrl("Onboarding")}>
               <Button className="px-10 py-5 text-base">Check Available Options <ArrowRight className="w-4 h-4 ml-2" /></Button>

@@ -100,7 +100,7 @@ export default function MedicalFinancing() {
 
         {/* Hero */}
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="py-20 max-w-3xl">
-          <h1 className="text-5xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-5xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
             Medical Financing Options
           </h1>
           <p className="text-lg text-muted-foreground mb-4 leading-relaxed">
@@ -118,7 +118,7 @@ export default function MedicalFinancing() {
 
         {/* What is Medical Financing */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="py-16 border-t border-border">
-          <h2 className="text-3xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>What is Medical Financing?</h2>
+          <h2 className="text-3xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>What is Medical Financing?</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed max-w-3xl">
             Medical financing refers to payment options that allow patients to spread healthcare costs over time. Instead of paying the full amount upfront, financing can help make treatment more affordable through monthly payments.
           </p>
@@ -138,7 +138,7 @@ export default function MedicalFinancing() {
 
         {/* Types of Financing */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="py-16 border-t border-border">
-          <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Types of Medical Financing Options</h2>
+          <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Types of Medical Financing Options</h2>
           <p className="text-muted-foreground mb-10 leading-relaxed max-w-3xl">
             There is no single solution for everyone. Different financing options work better for different situations.
           </p>
@@ -168,7 +168,7 @@ export default function MedicalFinancing() {
 
         {/* Compare Options Table */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="py-16 border-t border-border">
-          <h2 className="text-3xl font-normal text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>Compare Medical Financing Options</h2>
+          <h2 className="text-3xl font-normal text-foreground mb-8" style={{ fontFamily: "var(--font-display)" }}>Compare Medical Financing Options</h2>
           <p className="text-muted-foreground mb-6 leading-relaxed">Below are common types of financing patients use to pay for healthcare costs.</p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border border-border rounded-xl overflow-hidden">
@@ -205,7 +205,7 @@ export default function MedicalFinancing() {
 
         {/* How to Choose */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="py-16 border-t border-border">
-          <h2 className="text-3xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>How to Choose the Right Financing Option</h2>
+          <h2 className="text-3xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>How to Choose the Right Financing Option</h2>
           <p className="text-muted-foreground mb-4 leading-relaxed">Before choosing a financing option, consider:</p>
           <ul className="space-y-2 mb-6">
             {["Total cost including interest", "Monthly payment amount", "Approval requirements", "Repayment length", "Fees or penalties"].map(item => (
@@ -222,7 +222,7 @@ export default function MedicalFinancing() {
 
         {/* When It Makes Sense */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.42 }} className="py-16 border-t border-border">
-          <h2 className="text-3xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>When Medical Financing Makes Sense</h2>
+          <h2 className="text-3xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>When Medical Financing Makes Sense</h2>
           <p className="text-muted-foreground mb-4 leading-relaxed">Medical financing may be helpful if:</p>
           <ul className="space-y-2 mb-6">
             {[
@@ -245,7 +245,7 @@ export default function MedicalFinancing() {
 
         {/* FAQ */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="py-16 border-t border-border">
-          <h2 className="text-3xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>Frequently Asked Questions</h2>
           <div className="space-y-6 max-w-3xl">
             {faqs.map(({ q, a }) => (
               <div key={q} className="border border-border rounded-xl p-6">
@@ -259,7 +259,7 @@ export default function MedicalFinancing() {
         {/* CTA */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="py-16 border-t border-border">
           <div className="bg-secondary rounded-2xl p-10 text-center">
-            <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Explore Financing Options</h2>
+            <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Explore Financing Options</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">Compare lenders and payment plans to find the best option for your situation.</p>
             <Link to={createPageUrl("Onboarding")}>
               <Button className="px-10 py-6 text-base">Check Available Options</Button>

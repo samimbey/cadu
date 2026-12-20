@@ -91,7 +91,7 @@ export default function CosmeticFinancing() {
         {/* Hero */}
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="py-20 text-center max-w-3xl mx-auto">
           <p className="text-sm uppercase tracking-widest text-primary mb-4 font-medium">Cosmetic Surgery Financing</p>
-          <h1 className="text-5xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-5xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
             Finance your cosmetic<br />procedure today
           </h1>
           <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto leading-relaxed">
@@ -106,7 +106,7 @@ export default function CosmeticFinancing() {
 
         {/* Benefits */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-10 text-center" style={{ fontFamily: "Georgia, serif" }}>Why compare with Cadu</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-10 text-center" style={{ fontFamily: "var(--font-display)" }}>Why compare with Cadu</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {benefits.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="border border-border rounded-xl p-6">
@@ -120,7 +120,7 @@ export default function CosmeticFinancing() {
 
         {/* FAQ */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>Frequently asked questions</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>Frequently asked questions</h2>
           <div className="space-y-6 max-w-3xl">
             {faqs.map(({ q, a }) => (
               <div key={q} className="border border-border rounded-xl p-6">
@@ -134,7 +134,7 @@ export default function CosmeticFinancing() {
         {/* CTA */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="py-16 border-t border-border">
           <div className="bg-secondary rounded-2xl p-10 text-center">
-            <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Ready to get started?</h2>
+            <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Ready to get started?</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">Takes 2 minutes. No impact on your credit score.</p>
             <Link to={createPageUrl("Onboarding") + "?procedure=cosmetic"}>
               <Button className="px-10 py-6 text-base">Get My Cosmetic Financing Options</Button>

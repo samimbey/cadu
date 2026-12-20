@@ -86,7 +86,7 @@ export default function EmergencyMedicalFinancing() {
         {/* Hero */}
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="py-20 text-center max-w-3xl mx-auto">
           <p className="text-sm uppercase tracking-widest text-primary mb-4 font-medium">Emergency Medical Financing</p>
-          <h1 className="text-5xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+          <h1 className="text-5xl font-normal text-foreground mb-6 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
             Don't let an emergency bill<br />become a financial crisis
           </h1>
           <p className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto leading-relaxed">
@@ -101,7 +101,7 @@ export default function EmergencyMedicalFinancing() {
 
         {/* What it covers */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "Georgia, serif" }}>What emergency medical financing covers</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-6" style={{ fontFamily: "var(--font-display)" }}>What emergency medical financing covers</h2>
           <div className="grid sm:grid-cols-2 gap-3">
             {[
               "Emergency room (ER) visits",
@@ -123,7 +123,7 @@ export default function EmergencyMedicalFinancing() {
 
         {/* Steps */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>How to handle an unexpected medical bill</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>How to handle an unexpected medical bill</h2>
           <div className="space-y-6 max-w-3xl">
             {steps.map(({ step, title, desc }) => (
               <div key={step} className="flex gap-5">
@@ -141,7 +141,7 @@ export default function EmergencyMedicalFinancing() {
 
         {/* Quick options */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>Your financing options at a glance</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>Your financing options at a glance</h2>
           <div className="grid sm:grid-cols-2 gap-6">
             {[
               { icon: DollarSign, title: "Medical credit cards", desc: "CareCredit and similar cards offer 0% APR promotions and can be used immediately upon approval at a wide network of providers." },
@@ -160,7 +160,7 @@ export default function EmergencyMedicalFinancing() {
 
         {/* FAQ */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="py-16 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "Georgia, serif" }}>Frequently asked questions</h2>
+          <h2 className="text-2xl font-normal text-foreground mb-10" style={{ fontFamily: "var(--font-display)" }}>Frequently asked questions</h2>
           <div className="space-y-6 max-w-3xl">
             {faqs.map(({ q, a }) => (
               <div key={q} className="border border-border rounded-xl p-6">
@@ -182,7 +182,7 @@ export default function EmergencyMedicalFinancing() {
         {/* CTA */}
         <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="py-16 border-t border-border">
           <div className="bg-secondary rounded-2xl p-10 text-center">
-            <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>Compare your options now</h2>
+            <h2 className="text-3xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>Compare your options now</h2>
             <p className="text-muted-foreground mb-8 max-w-md mx-auto">Takes 2 minutes. No impact on your credit score.</p>
             <Link to={createPageUrl("Onboarding") + "?procedure=general_medical"}>
               <Button className="px-10 py-6 text-base">Find My Emergency Financing Options</Button>

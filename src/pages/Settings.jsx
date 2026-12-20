@@ -34,7 +34,7 @@ export default function Settings() {
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-16 space-y-12">
-        <h1 className="text-3xl font-normal text-foreground" style={{ fontFamily: "Georgia, serif" }}>Settings</h1>
+        <h1 className="text-3xl font-normal text-foreground" style={{ fontFamily: "var(--font-display)" }}>Settings</h1>
 
         <section className="border border-destructive/30 rounded-xl p-6 space-y-4">
           <h2 className="text-lg font-semibold text-destructive">Danger Zone</h2>

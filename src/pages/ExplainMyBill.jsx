@@ -137,7 +137,7 @@ function FAQ({ q, a }) {
 function Section({ title, children }) {
   return (
     <section className="mt-12 pt-12 border-t border-border">
-      <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "Georgia, serif" }}>
+      <h2 className="text-2xl font-normal text-foreground mb-4" style={{ fontFamily: "var(--font-display)" }}>
         {title}
       </h2>
       {children}
@@ -182,7 +182,7 @@ export default function ExplainMyBillPage() {
 
       <main className="max-w-3xl mx-auto px-6 py-14">
         <p className="text-sm uppercase tracking-widest text-primary mb-4 font-medium">Free medical bill explainer</p>
-        <h1 className="text-4xl font-normal text-foreground mb-5 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+        <h1 className="text-4xl font-normal text-foreground mb-5 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
           Explain My Medical Bill: How to Read, Check and Negotiate It
         </h1>
         <p className="text-muted-foreground leading-relaxed mb-4">
@@ -383,7 +383,7 @@ export default function ExplainMyBillPage() {
         </Section>
 
         <section className="mt-16 pt-12 border-t border-border">
-          <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "var(--font-display)" }}>
             Frequently asked questions
           </h2>
           <div className="space-y-3">
@@ -394,7 +394,7 @@ export default function ExplainMyBillPage() {
         </section>
 
         <section className="mt-16 pt-12 border-t border-border">
-          <h2 className="text-xl font-normal text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>
+          <h2 className="text-xl font-normal text-foreground mb-2" style={{ fontFamily: "var(--font-display)" }}>
             Sources
           </h2>
           <p className="text-sm text-muted-foreground mb-4">Last reviewed {LAST_REVIEWED}. Rules can change, so check the official pages below.</p>

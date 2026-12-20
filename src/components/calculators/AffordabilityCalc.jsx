@@ -115,7 +115,7 @@ export default function AffordabilityCalc() {
         <div className="flex flex-col gap-4">
           <div className="bg-primary rounded-xl p-6 text-primary-foreground text-center">
             <p className="text-sm opacity-80 mb-1">You can afford to borrow up to</p>
-            <p className="text-5xl font-light" style={{ fontFamily: "Georgia, serif" }}>
+            <p className="text-5xl font-light" style={{ fontFamily: "var(--font-display)" }}>
               {formatCurrency(results.maxLoan)}
             </p>
             <p className="text-xs opacity-60 mt-1">at {rate}% APR over {term} months</p>

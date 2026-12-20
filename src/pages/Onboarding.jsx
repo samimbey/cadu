@@ -145,7 +145,7 @@ export default function Onboarding() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl font-normal text-white mb-4 leading-tight" style={{ fontFamily: "Georgia, serif" }}>
+            <h2 className="text-4xl font-normal text-white mb-4 leading-tight" style={{ fontFamily: "var(--font-display)" }}>
               Healthcare in your hands
             </h2>
             <p className="text-white/80 text-lg mb-10 leading-relaxed">

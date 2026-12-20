@@ -23,7 +23,7 @@ export default function RelatedPages({ currentPage }) {
 
   return (
     <section className="py-16 border-t border-border">
-      <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "Georgia, serif" }}>
+      <h2 className="text-2xl font-normal text-foreground mb-8" style={{ fontFamily: "var(--font-display)" }}>
         Related pages
       </h2>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

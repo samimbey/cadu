@@ -204,7 +204,7 @@ export default function TermsOfService() {
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-16">
-        <h1 className="text-4xl font-normal text-foreground mb-2" style={{ fontFamily: "Georgia, serif" }}>Terms of Service</h1>
+        <h1 className="text-4xl font-normal text-foreground mb-2" style={{ fontFamily: "var(--font-display)" }}>Terms of Service</h1>
         <p className="text-sm text-muted-foreground mb-8">Last Updated: March 12, 2026</p>
 
         <div className="space-y-2 mb-10">
