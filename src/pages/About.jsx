@@ -9,7 +9,7 @@ const stats = [
   {
     figure: "$588B",
     description: "paid out of pocket for health care by Americans in 2025, up 5.8% in one year",
-    source: "CMS National Health Expenditure data",
+    source: "CMS, 2026",
     href: "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet",
   },
   {
