@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Menu, X, LayoutGrid, Home, Info, Lock, Settings, ChevronDown, ChevronUp, Mail, BookOpen, Calculator, FileSearch, HandHeart } from "lucide-react";
@@ -95,6 +96,8 @@ export default function NavMenu({ isMarketplace = false, tone = "light" }) {
         </button>
       </div>
 
+      {/* Portal to <body> so the drawer always sits above page content, floating buttons and the tab bar. */}
+      {typeof document !== "undefined" && createPortal(
       <AnimatePresence>
         {open && (
           <>
@@ -104,7 +107,7 @@ export default function NavMenu({ isMarketplace = false, tone = "light" }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 bg-black/30 z-50"
+              className="fixed inset-0 bg-black/30 z-[250]"
             />
 
             {/* Drawer */}
@@ -113,7 +116,7 @@ export default function NavMenu({ isMarketplace = false, tone = "light" }) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "tween", duration: 0.25 }}
-              className="fixed top-0 right-0 h-full w-64 shadow-xl z-[100] flex flex-col"
+              className="fixed top-0 right-0 h-full w-64 shadow-xl z-[260] flex flex-col"
               style={{ backgroundColor: "#ffffff" }}
             >
               <div className="flex items-center justify-between p-5 border-b border-border">
@@ -191,7 +194,9 @@ export default function NavMenu({ isMarketplace = false, tone = "light" }) {
             </motion.div>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </>
   );
 }

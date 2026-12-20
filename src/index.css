@@ -147,8 +147,7 @@ header.border-b {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(255, 255, 255, 0.82);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  /* No backdrop-filter here: it would trap the fixed menu drawer inside the header. */
+  background-color: rgba(255, 255, 255, 0.96);
   border-color: hsl(var(--border) / 0.7);
 }
