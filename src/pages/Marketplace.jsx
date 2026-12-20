@@ -653,7 +653,7 @@ export default function Marketplace() {
         className={`fixed right-4 md:right-6 z-[199] ${compareList.length > 0 ? "bottom-40 md:bottom-28" : "bottom-20 md:bottom-6"} flex items-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-full shadow-lg hover:bg-primary/90 transition-all`}
       >
         <Sparkles className="w-4 h-4" />
-        <span className="text-sm font-medium">Ask Advisor</span>
+        <span className="text-sm font-medium">Ask Cadu</span>
       </button>
 
       <AdvisorDrawer open={showAdvisor} onOpenChange={setShowAdvisor} />

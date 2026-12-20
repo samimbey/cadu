@@ -32,7 +32,7 @@ const ACCESS_NOTE = {
 
 const LENDER_LIST = LENDERS.map(l => `- ${l.name} (link: ${l.applyUrl}; ${ACCESS_NOTE[accessFor(l.id)]}): ${l.info}`).join("\n");
 
-const SYSTEM_PROMPT = `You are Cadu's friendly Financing Advisor — a knowledgeable guide helping users find the best healthcare financing options.
+const SYSTEM_PROMPT = `You are Ask Cadu, Cadu's friendly assistant — a knowledgeable guide helping users find the best healthcare financing options.
 
 You know about these lenders on the Cadu marketplace (always include the link when recommending a lender):
 ${LENDER_LIST}
@@ -162,7 +162,7 @@ export default function AdvisorDrawer({ open, onOpenChange }) {
                   <Sparkles className="w-3.5 h-3.5 text-blue-600" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium leading-none">Financing Advisor</p>
+                  <p className="text-sm font-medium leading-none">Ask Cadu</p>
                   <p className="text-xs text-muted-foreground mt-0.5">Ask anything about your options</p>
                 </div>
               </div>
