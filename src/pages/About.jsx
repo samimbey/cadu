@@ -7,28 +7,28 @@ import { Helmet } from "react-helmet-async";
 
 const stats = [
   {
-    figure: "230%",
-    description: "increase in patient out-of-pocket costs in the past decade",
-    source: "MGMA",
-    href: "https://www.mgma.com/data/data-stories/providing-cost-estimates-to-patients-to-improve-pa",
+    figure: "$588B",
+    description: "paid out of pocket for health care by Americans in 2025, up 5.8% in one year",
+    source: "CMS, 2026",
+    href: "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet",
   },
   {
-    figure: "44%",
-    description: "of patients are unable to cover unexpected healthcare costs",
-    source: "ABC News",
-    href: "https://abcnews.go.com/US/10-americans-struggle-cover-400-emergency-expense-federal/story?id=63253846",
+    figure: "37%",
+    description: "of U.S. adults couldn't cover a $400 emergency expense with cash or its equivalent",
+    source: "Federal Reserve, 2026",
+    href: "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm",
   },
   {
-    figure: "77%",
-    description: "of healthcare consumers say it's important to know costs before treatment",
-    source: "HealthFirst Financial",
-    href: "https://www.healthcaredive.com/news/most-patients-want-to-know-costs-financing-options-before-treatment/504765/",
+    figure: "28%",
+    description: "of U.S. adults skipped or postponed needed care in the past year because of cost",
+    source: "KFF, 2026",
+    href: "https://www.kff.org/health-costs/issue-brief/americans-challenges-with-health-care-costs/",
   },
   {
-    figure: "53%",
-    description: "of patients want to discuss financing options before receiving care",
-    source: "HealthFirst Financial",
-    href: "https://www.healthcaredive.com/news/most-patients-want-to-know-costs-financing-options-before-treatment/504765/",
+    figure: "47%",
+    description: "of patients only learned about a payment plan after the bill arrived, or had to ask for one",
+    source: "PayZen, 2026",
+    href: "https://www.financialcontent.com/article/gnwcq-2026-10-6-payzen-report-costs-drive-more-than-2-in-5-patients-toward-ai-instead-of-a-doctor",
   },
 ];
 
