@@ -40,11 +40,16 @@ export default function ExplainMyBill() {
     const result = await base44.integrations.Core.InvokeLLM({
       prompt: `You are a medical billing specialist helping a patient understand their medical bill.
 Analyze the attached medical bill image and return a JSON object with exactly these keys:
-- "charges": array of objects with "name" (string), "amount" (string, the dollar amount shown on the bill if visible, otherwise empty string), and "explanation" (string) for each line item/charge
+- "charges": array of objects with "name" (string, start with the billing code if one is shown, e.g. "99285 · ER visit, level 5"), "amount" (string, the dollar amount shown on the bill if visible, otherwise empty string), and "explanation" (string) for each line item/charge
 - "abbreviations": array of objects with "term" (string) and "meaning" (string) for any abbreviations or codes found (empty array if none)
 - "owed": string summarizing what the patient likely owes vs. what insurance may cover (2-3 sentences)
-- "flagged": array of strings listing any charges that look unusual or worth questioning (empty array if none)
-- "next_steps": array of strings with 2-4 actionable next steps for the patient
+- "flagged": array of strings listing any charges that look unusual or worth questioning (empty array if none). Check especially for:
+  * Possible upcoding: a charge billed at a higher level than the care described on the bill. Compare visit levels (for example ER codes 99281-99285, office visits 99202-99215, hospital visits 99221-99233) with the diagnosis, length of stay, discharge status and other services shown. Only when one of the top two levels is billed (for example 99284-99285, 99204-99205, 99214-99215, 99223, 99233) for what the bill itself describes as a minor problem, say so plainly, call it "possible upcoding", and explain what that level is meant for. Mid or low levels (such as 99283 or 99213) are common for minor problems: do not call those upcoding.
+  * Duplicate charges (same service, same date, billed more than once).
+  * Possible unbundling: supplies or services usually included in another charge but billed separately.
+  * Very high prices for basic items like a single pill or a bandage.
+  Only flag what the bill supports. Never claim a charge is wrong or fraudulent; describe it as worth asking about, since the bill alone can't prove the care level.
+- "next_steps": array of strings with 2-4 actionable next steps for the patient. If you flagged possible upcoding, include asking the provider's billing office for a coding review and a copy of the medical record for that visit.
 
 Be concise and use simple language a non-expert can understand.`,
       file_urls: [signed_url],
